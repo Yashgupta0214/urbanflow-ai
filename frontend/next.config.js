@@ -2,6 +2,28 @@
 const nextConfig = {
   reactStrictMode: true,
   transpilePackages: ["maplibre-gl"],
+  async rewrites() {
+    const backendUrl = (
+      process.env.BACKEND_URL ||
+      process.env.NEXT_PUBLIC_API_URL ||
+      ""
+    ).replace(/\/$/, "");
+
+    if (!backendUrl) {
+      return [];
+    }
+
+    const apiBase = backendUrl.endsWith("/api/v1")
+      ? backendUrl
+      : `${backendUrl}/api/v1`;
+
+    return [
+      {
+        source: "/api/v1/:path*",
+        destination: `${apiBase}/:path*`,
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;

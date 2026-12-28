@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     BACKEND_HOST: str = "127.0.0.1"
     BACKEND_PORT: int = 8000
     FRONTEND_URL: str = "http://localhost:3000"
+    CORS_ORIGINS: str = ""
 
     SUMO_HOME: str = ""
     SUMO_BINARY: str = "sumo"

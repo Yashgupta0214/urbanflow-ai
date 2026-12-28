@@ -1,8 +1,15 @@
+const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
+const configuredWsUrl = process.env.NEXT_PUBLIC_WS_URL?.replace(/\/$/, "");
+
 export const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1";
+  configuredApiUrl ||
+  (typeof window !== "undefined" ? "/api/v1" : "/api/v1");
 
 export const WS_BASE =
-  process.env.NEXT_PUBLIC_WS_URL || "ws://127.0.0.1:8000/api/v1";
+  configuredWsUrl ||
+  (typeof window !== "undefined"
+    ? `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}/api/v1`
+    : "/api/v1");
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {

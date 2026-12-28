@@ -291,6 +291,23 @@ urbanflow-ai/
 
 ---
 
+## Railway Deployment
+
+Create two Railway services from this repository:
+
+- **Backend:** set Root Directory to `/` and Dockerfile to `Dockerfile.backend`. Railway will expose the service using `PORT`.
+- **Frontend:** set Root Directory to `/frontend` and use `frontend/railway.json`.
+
+Set `BACKEND_URL` on the frontend service to the backend service's public Railway URL, for example:
+
+```text
+BACKEND_URL=https://urbanflow-backend-production.up.railway.app
+```
+
+The frontend proxies `/api/v1/*` and WebSocket traffic through the backend URL. A public backend URL is the recommended setup. On the backend service, set `CORS_ORIGINS` to the frontend public URL if using a custom domain.
+
+---
+
 ## 🧪 Testing
 
 ```powershell
