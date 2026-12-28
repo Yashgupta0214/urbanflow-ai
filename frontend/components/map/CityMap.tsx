@@ -3,12 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
 import { useSimStore } from "@/stores/useSimStore";
+import { useThemeStore } from "@/stores/useThemeStore";
 import { api } from "@/lib/api";
 import { friendlyRoadName } from "@/lib/labels";
 import type { SimulationSnapshot } from "@/types";
 
-// Free, zero-API-key dark vector basemap from OpenFreeMap â€” razor-sharp real Mumbai streets & buildings!
+// Free, zero-API-key dark & light vector basemaps from OpenFreeMap
 const REAL_DARK_MAP_STYLE = "https://tiles.openfreemap.org/styles/dark";
+const REAL_LIGHT_MAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
 
 function registerSprites(map: maplibregl.Map) {
   const addCanvas = (
@@ -357,13 +359,15 @@ export function CityMap() {
   const snapshot = useSimStore((s) => s.snapshot);
   const layers = useSimStore((s) => s.layers);
   const setSelected = useSimStore((s) => s.setSelected);
+  const theme = useThemeStore((s) => s.theme);
 
   useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
+    if (!containerRef.current) return;
+    let cancelled = false;
 
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: REAL_DARK_MAP_STYLE,
+      style: theme === "light" ? REAL_LIGHT_MAP_STYLE : REAL_DARK_MAP_STYLE,
       center: [72.8715, 19.207],
       zoom: 15.8,
       minZoom: 13.5,
@@ -382,6 +386,7 @@ export function CityMap() {
         ]);
         const roads = await roadsRes.json();
         const inters = await intersRes.json();
+        if (cancelled) return;
         staticRoadsRef.current = roads;
         staticIntersRef.current = inters;
 
@@ -430,14 +435,40 @@ export function CityMap() {
           data: { type: "FeatureCollection", features: [] },
         });
 
-        // Solid, seamless asphalt roads with crisp curbs (NO semi-transparent overlap seams!)
+        const isLight = theme === "light";
+
+        // Lift dark basemap background slightly toward dark gray so it separates cleanly from obsidian black panels
+        if (!isLight) {
+          const styleLayers = map.getStyle()?.layers || [];
+          for (const lyr of styleLayers) {
+            if (lyr.type === "background") {
+              map.setPaintProperty(lyr.id, "background-color", "#14171C");
+            } else if (lyr.id === "landuse" || lyr.id.includes("landcover")) {
+              try {
+                map.setPaintProperty(lyr.id, "fill-color", "#181C22");
+              } catch {
+                // ignore if layer uses expression or non-fill type
+              }
+            } else if (lyr.id.includes("building") && lyr.type === "fill") {
+              try {
+                map.setPaintProperty(lyr.id, "fill-color", "#1D222A");
+              } catch {
+                // ignore if unsupported
+              }
+            }
+          }
+        }
+
+        // Crisp roads tuned to the active basemap (Google/Apple Maps daylight vs night mode)
         map.addLayer({
           id: "road-casing",
           type: "line",
           source: "static-roads",
           layout: { "line-cap": "round", "line-join": "round" },
           paint: {
-            "line-color": "#475569",
+            "line-color": isLight
+              ? ["case", ["get", "is_arterial"], "#64748B", "#94A3B8"]
+              : "#475569",
             "line-width": [
               "interpolate", ["linear"], ["zoom"],
               14, ["case", ["get", "is_arterial"], 12, 6],
@@ -453,7 +484,9 @@ export function CityMap() {
           source: "static-roads",
           layout: { "line-cap": "round", "line-join": "round" },
           paint: {
-            "line-color": ["case", ["get", "is_arterial"], "#243447", "#1C2532"],
+            "line-color": isLight
+              ? ["case", ["get", "is_arterial"], "#B8C2CE", "#CFD6E0"]
+              : ["case", ["get", "is_arterial"], "#243447", "#1C2532"],
             "line-width": [
               "interpolate", ["linear"], ["zoom"],
               14, ["case", ["get", "is_arterial"], 9, 4],
@@ -469,15 +502,17 @@ export function CityMap() {
           source: "static-roads",
           layout: { "line-cap": "butt", "line-join": "round" },
           paint: {
-            "line-color": ["case", ["get", "is_arterial"], "#60A5FA", "#475569"],
+            "line-color": isLight
+              ? ["case", ["get", "is_arterial"], "#FFFFFF", "#F8FAFC"]
+              : ["case", ["get", "is_arterial"], "#60A5FA", "#475569"],
             "line-width": [
               "interpolate", ["linear"], ["zoom"],
-              14, 0.8,
-              16, 1.3,
-              18, 2.0,
+              14, isLight ? 1.0 : 0.8,
+              16, isLight ? 1.5 : 1.3,
+              18, isLight ? 2.2 : 2.0,
             ],
             "line-dasharray": [4, 4],
-            "line-opacity": 0.55,
+            "line-opacity": isLight ? 0.9 : 0.55,
           },
         });
 
@@ -490,8 +525,8 @@ export function CityMap() {
           layout: { "line-cap": "round" },
           paint: {
             "line-color": ["get", "color"],
-            "line-width": 7,
-            "line-opacity": 0.72,
+            "line-width": isLight ? 8 : 7,
+            "line-opacity": isLight ? 0.9 : 0.72,
           },
         });
 
@@ -505,7 +540,7 @@ export function CityMap() {
             "line-color": ["get", "pred_color"],
             "line-width": 3.5,
             "line-dasharray": [2, 2],
-            "line-opacity": 0.85,
+            "line-opacity": isLight ? 0.95 : 0.85,
           },
         });
 
@@ -516,9 +551,9 @@ export function CityMap() {
           source: "emergency-src",
           layout: { "line-cap": "round", "line-join": "round" },
           paint: {
-            "line-color": "#3B82F6",
+            "line-color": isLight ? "#2563EB" : "#3B82F6",
             "line-width": 16,
-            "line-opacity": 0.35,
+            "line-opacity": isLight ? 0.25 : 0.35,
           },
         });
         map.addLayer({
@@ -527,7 +562,7 @@ export function CityMap() {
           source: "emergency-src",
           layout: { "line-cap": "round", "line-join": "round" },
           paint: {
-            "line-color": "#60A5FA",
+            "line-color": isLight ? "#1D4ED8" : "#60A5FA",
             "line-width": 4.5,
             "line-dasharray": [3, 1.5],
           },
@@ -541,8 +576,8 @@ export function CityMap() {
           filter: ["!=", ["get", "is_signalized"], true],
           paint: {
             "circle-radius": 2.5,
-            "circle-color": "#64748B",
-            "circle-opacity": 0.45,
+            "circle-color": isLight ? "#64748B" : "#64748B",
+            "circle-opacity": isLight ? 0.55 : 0.45,
           },
         });
 
@@ -829,8 +864,9 @@ export function CityMap() {
         bestByName.forEach(({ coord }, name) => {
           const el = document.createElement("div");
           el.textContent = name;
-          el.style.cssText =
-            "pointer-events:none;font-size:10px;font-weight:700;letter-spacing:0.03em;color:#F1F5F9;background:rgba(11,15,20,0.82);border:1px solid rgba(100,116,139,0.45);border-radius:3px;padding:1px 5px;white-space:nowrap;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,0.5);z-index:1;";
+          el.style.cssText = isLight
+            ? "pointer-events:none;font-size:10px;font-weight:700;letter-spacing:0.03em;color:#0F172A;background:rgba(255,255,255,0.92);border:1px solid rgba(15,23,42,0.18);border-radius:4px;padding:1px 5px;white-space:nowrap;margin-bottom:18px;box-shadow:0 2px 6px rgba(15,23,42,0.12);z-index:1;"
+            : "pointer-events:none;font-size:10px;font-weight:700;letter-spacing:0.03em;color:#F1F5F9;background:rgba(11,15,20,0.82);border:1px solid rgba(100,116,139,0.45);border-radius:4px;padding:1px 5px;white-space:nowrap;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,0.5);z-index:1;";
           new maplibregl.Marker({ element: el, anchor: "bottom" })
             .setLngLat(coord)
             .addTo(map);
@@ -843,10 +879,12 @@ export function CityMap() {
     });
 
     return () => {
+      cancelled = true;
+      setMapReady(false);
       map.remove();
       mapRef.current = null;
     };
-  }, [setSelected]);
+  }, [setSelected, theme]);
 
   const motion = useRef({
     id: "",
@@ -959,32 +997,32 @@ export function CityMap() {
   return (
     <div className="relative h-full w-full">
       <div ref={containerRef} className="h-full w-full" />
-      <div className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded border border-uf-border bg-uf-surface/95 px-3.5 py-1.5 text-[11px] text-uf-text shadow-md backdrop-blur">
-        <div className="flex flex-wrap items-center justify-center gap-3 whitespace-nowrap">
-          <span className="font-semibold text-blue-400">Thakur Village, Kandivali East (Mumbai)</span>
-          <span className="text-uf-border">|</span>
-          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />Green</span>
-          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-amber-500" />Slow</span>
-          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-red-500" />Jam / Red</span>
-          <span className="flex items-center gap-1"><span className="h-2.5 w-2 rounded-sm bg-sky-400" />Car</span>
-          <span className="flex items-center gap-1"><span className="h-2.5 w-2 rounded-sm border border-blue-500 bg-white" />Ambulance</span>
+      <div className="pointer-events-none absolute left-1/2 top-3 hidden -translate-x-1/2 xl:block">
+        <div className="maps-glass flex items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-1 text-[0.625rem] text-uf-muted">
+          <span className="font-medium text-white">Mumbai · Thakur Village</span>
+          <span className="h-2.5 w-px bg-white/15" />
+          <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#30D158]" />Free</span>
+          <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#FFD60A]" />Slow</span>
+          <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-[#FF453A]" />Jam</span>
+          <span className="flex items-center gap-1"><span className="h-2 w-1.5 rounded-sm bg-[#6EE7B7]" />Car</span>
+          <span className="flex items-center gap-1"><span className="h-2 w-1.5 rounded-sm border border-[#34D399] bg-white" />EMS</span>
         </div>
       </div>
 
       {/* Fixed, non-blocking Vehicle Route Card (never covers the map route!) */}
       {hoveredInfo && (
-        <div className="pointer-events-none absolute bottom-14 left-1/2 z-30 -translate-x-1/2 rounded border border-uf-border bg-uf-surface/95 px-4 py-2 text-[11px] text-uf-text shadow-lg backdrop-blur">
-          <div className="flex flex-wrap items-center gap-3 whitespace-nowrap">
+        <div className="pointer-events-none maps-glass-strong absolute bottom-14 left-1/2 z-30 -translate-x-1/2 rounded-lg px-4 py-1.5 text-[0.6875rem] text-uf-text">
+          <div className="flex flex-wrap items-center gap-2.5 whitespace-nowrap">
             <span className="font-semibold capitalize text-white">
-              {hoveredInfo.type} Â· {hoveredInfo.kmh} km/h
+              {hoveredInfo.type} · {hoveredInfo.kmh} km/h
             </span>
-            <span className="text-uf-border">|</span>
-            <span><span className="font-bold text-emerald-400">S</span> {hoveredInfo.startName}</span>
-            <span className="text-uf-dim">â†’</span>
-            <span><span className="font-bold text-red-400">F</span> {hoveredInfo.endName}</span>
-            <span className="text-uf-border">|</span>
-            <span className="text-amber-400">â”„ Normal</span>
-            <span className="text-emerald-400">â” AI ({hoveredInfo.note})</span>
+            <span className="h-3 w-px bg-white/15" />
+            <span><span className="font-semibold text-[#30D158]">S</span> {hoveredInfo.startName}</span>
+            <span className="text-uf-dim">→</span>
+            <span><span className="font-semibold text-[#FF453A]">F</span> {hoveredInfo.endName}</span>
+            <span className="h-3 w-px bg-white/15" />
+            <span className="text-[#FFD60A]">┄ Normal</span>
+            <span className="text-[#30D158]">━ AI ({hoveredInfo.note})</span>
           </div>
         </div>
       )}

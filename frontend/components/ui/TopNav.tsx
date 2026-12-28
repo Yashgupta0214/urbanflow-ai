@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -10,10 +11,13 @@ import {
   FlaskConical,
   LayoutDashboard,
   Map as MapIcon,
+  Moon,
   Settings,
   Siren,
+  Sun,
 } from "lucide-react";
 import { useSimStore } from "@/stores/useSimStore";
+import { useThemeStore } from "@/stores/useThemeStore";
 
 const NAV_ITEMS = [
   { href: "/map", label: "Live Map", icon: MapIcon },
@@ -29,6 +33,13 @@ export function TopNav() {
   const pathname = usePathname();
   const snapshot = useSimStore((s) => s.snapshot);
   const wsConnected = useSimStore((s) => s.wsConnected);
+  const theme = useThemeStore((s) => s.theme);
+  const toggleTheme = useThemeStore((s) => s.toggleTheme);
+  const hydrateTheme = useThemeStore((s) => s.hydrate);
+
+  useEffect(() => {
+    hydrateTheme();
+  }, [hydrateTheme]);
 
   const status = snapshot?.status ?? "IDLE";
   const isRunning = status === "RUNNING";
@@ -36,38 +47,33 @@ export function TopNav() {
   const simTime = snapshot?.sim_time ?? 0;
 
   return (
-    <header className="z-30 flex h-12 shrink-0 items-center justify-between border-b border-uf-border bg-uf-surface px-3">
+    <header className="maps-nav z-30 flex h-11 shrink-0 items-center justify-between px-3 backdrop-blur-xl">
       {/* Brand */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
         <Link href="/map" className="flex items-center gap-2 whitespace-nowrap">
-          <span className="flex h-7 w-7 items-center justify-center rounded border border-blue-500/40 bg-blue-500/15 text-blue-400">
-            <Activity className="h-4 w-4" />
+          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#34D399]/15 text-[#6EE7B7] ring-1 ring-[#34D399]/35">
+            <Activity className="h-3.5 w-3.5" />
           </span>
-          <div className="leading-none">
-            <div className="text-sm font-semibold tracking-tight text-uf-text">
-              UrbanFlow <span className="text-blue-400">AI</span>
-            </div>
-            <div className="hidden text-[10px] text-uf-dim sm:block">
-              SUMO Digital Twin
-            </div>
-          </div>
+          <span className="text-[0.8125rem] font-semibold tracking-tight text-uf-text">
+            UrbanFlow <span className="text-[#6EE7B7]">AI</span>
+          </span>
         </Link>
 
-        {/* Primary nav */}
-        <nav className="hidden items-center gap-0.5 lg:flex">
+        {/* Primary nav pills */}
+        <nav className="hidden items-center gap-0.5 rounded-lg bg-white/[0.04] p-0.5 ring-1 ring-white/[0.07] lg:flex">
           {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
             const active = pathname === href || (href === "/map" && pathname === "/");
             return (
               <Link
                 key={href}
                 href={href}
-                className={`flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[0.6875rem] font-medium transition-all ${
                   active
-                    ? "bg-uf-elevated text-uf-text border border-uf-border"
-                    : "text-uf-muted hover:bg-uf-secondary hover:text-uf-text border border-transparent"
+                    ? "bg-white/[0.14] text-white shadow-sm"
+                    : "text-uf-muted hover:bg-white/[0.06] hover:text-uf-text"
                 }`}
               >
-                <Icon className="h-3.5 w-3.5" />
+                <Icon className={`h-3 w-3 ${active ? "text-[#6EE7B7]" : ""}`} />
                 {label}
               </Link>
             );
@@ -75,42 +81,47 @@ export function TopNav() {
         </nav>
       </div>
 
-      {/* Status cluster */}
-      <div className="flex items-center gap-2 text-xs">
-        <div className="hidden items-center gap-1.5 rounded border border-uf-border bg-uf-secondary px-2 py-1 font-mono text-[11px] text-uf-muted md:flex">
+      {/* Compact status cluster */}
+      <div className="flex items-center gap-1.5 text-[0.6875rem]">
+        <div className="hidden items-center gap-1.5 rounded-md bg-white/[0.05] px-2.5 py-1 font-mono text-[0.625rem] text-uf-muted ring-1 ring-white/[0.08] md:flex">
           <span
             className={`h-1.5 w-1.5 rounded-full ${
               wsConnected && isRunning
-                ? "bg-uf-free"
+                ? "bg-[#30D158]"
                 : status === "PAUSED"
-                ? "bg-uf-moderate"
+                ? "bg-[#FFD60A]"
                 : "bg-uf-dim"
             }`}
           />
-          <span>{status}</span>
-          <span className="text-uf-border">|</span>
-          <span>t={simTime.toFixed(0)}s</span>
+          <span className="text-uf-text">{status}</span>
+          <span className="text-white/20">·</span>
+          <span>{simTime.toFixed(0)}s</span>
+          {snapshot && (
+            <>
+              <span className="text-white/20">·</span>
+              <span className={mode === "optimized" ? "text-[#6EE7B7]" : "text-uf-muted"}>
+                {mode === "optimized" ? "AI" : "Fixed"}
+              </span>
+            </>
+          )}
         </div>
 
-        {snapshot && (
-          <div className="hidden items-center gap-1.5 rounded border border-uf-border bg-uf-secondary px-2 py-1 text-[11px] xl:flex">
-            <span className="text-uf-dim">Mode:</span>
-            <span
-              className={
-                mode === "optimized" ? "font-medium text-blue-400" : "font-medium text-uf-muted"
-              }
-            >
-              {mode === "optimized" ? "AI Optimized" : "Fixed-Time"}
-            </span>
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="flex h-7 w-7 items-center justify-center rounded-md bg-white/[0.05] text-uf-muted ring-1 ring-white/[0.08] transition-colors hover:bg-white/[0.1] hover:text-white"
+          title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          aria-label="Toggle color theme"
+        >
+          {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+        </button>
 
         <Link
           href="/settings"
-          className={`flex h-7 w-7 items-center justify-center rounded border transition-colors ${
+          className={`flex h-7 w-7 items-center justify-center rounded-md ring-1 transition-colors ${
             pathname === "/settings"
-              ? "border-blue-500/40 bg-blue-500/15 text-blue-400"
-              : "border-uf-border bg-uf-secondary text-uf-muted hover:text-uf-text"
+              ? "bg-[#34D399]/20 text-[#6EE7B7] ring-[#34D399]/40"
+              : "bg-white/[0.05] text-uf-muted ring-white/[0.08] hover:bg-white/[0.1] hover:text-white"
           }`}
           title="Settings"
         >

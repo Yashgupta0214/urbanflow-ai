@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { FlaskConical, GitCompare, Play } from "lucide-react";
 import { api } from "@/lib/api";
 import { useSimStore } from "@/stores/useSimStore";
+import { Select } from "@/components/ui/Select";
 import type { ScenarioConfig } from "@/types";
 
 export default function ScenarioLabPage() {
@@ -61,7 +62,7 @@ export default function ScenarioLabPage() {
         vehicle_demand: vehicleDemand,
         duration: compareDuration,
       });
-      setMsg(`Started Fixed vs AI comparison (${cmp.id}). Redirecting to Analytics...`);
+      setMsg(`Started Fixed vs AI comparison (${cmp.id}). Redirecting to Analytics…`);
       setTimeout(() => router.push("/analytics"), 800);
     } catch (err: any) {
       setMsg(err.message);
@@ -73,17 +74,18 @@ export default function ScenarioLabPage() {
   return (
     <div className="mx-auto max-w-6xl p-6">
       <div className="mb-5">
-        <h1 className="flex items-center gap-2 text-lg font-semibold text-uf-text">
-          <FlaskConical className="h-5 w-5 text-blue-400" />
+        <h1 className="flex items-center gap-2 text-lg font-semibold tracking-[0.01em] text-uf-text">
+          <FlaskConical className="h-5 w-5 text-[#6EE7B7]" />
           Scenario Lab
         </h1>
         <p className="text-xs text-uf-muted">
-          Configure demand, random seed, and signal control mode. Launch live simulations or run reproducible Fixed vs AI comparisons.
+          Configure demand, random seed, and signal control mode. Launch live simulations or run
+          reproducible Fixed vs AI comparisons.
         </p>
       </div>
 
       {/* Scenario Cards */}
-      <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mb-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
         {scenarios.map((sc) => {
           const active = selectedScenario === sc.scenario_id;
           return (
@@ -96,69 +98,77 @@ export default function ScenarioLabPage() {
                 setDuration(sc.duration);
                 setControlMode(sc.control_mode);
               }}
-              className={`rounded border p-3.5 text-left transition-colors ${
+              className={`rounded-lg border p-4 text-left transition-colors ${
                 active
-                  ? "border-blue-500 bg-blue-500/10"
+                  ? "border-[#34D399] bg-[#34D399]/10"
                   : "border-uf-border bg-uf-surface hover:border-uf-dim"
               }`}
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-uf-text">{sc.name}</span>
-                <span className="font-mono text-[10px] text-uf-dim">{sc.vehicle_demand} veh</span>
+                <span className="shrink-0 font-mono text-[10px] text-uf-dim">
+                  {sc.vehicle_demand} veh
+                </span>
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-uf-muted">{sc.description}</p>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-uf-muted">{sc.description}</p>
             </button>
           );
         })}
       </div>
 
       {/* Parameters */}
-      <div className="rounded border border-uf-border bg-uf-surface p-5">
-        <div className="mb-4 text-xs font-semibold uppercase tracking-wider text-uf-muted">
+      <div className="rounded-lg border border-uf-border bg-uf-surface p-5">
+        <div className="mb-4 text-xs font-semibold uppercase tracking-[0.06em] text-uf-muted">
           Simulation Parameters
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label className="mb-1 block text-[11px] text-uf-dim">Vehicle Demand (10–200)</label>
+            <label className="mb-1 block text-[11px] font-medium text-uf-dim">
+              Vehicle Demand (10–200)
+            </label>
             <input
               type="number"
               min={10}
               max={200}
               value={vehicleDemand}
-              onChange={(e) => setVehicleDemand(Math.min(200, Math.max(10, parseInt(e.target.value, 10) || 100)))}
-              className="w-full rounded border border-uf-border bg-uf-secondary px-2.5 py-1.5 font-mono text-xs text-uf-text"
+              onChange={(e) =>
+                setVehicleDemand(Math.min(200, Math.max(10, parseInt(e.target.value, 10) || 100)))
+              }
+              className="w-full rounded-md border border-uf-border bg-uf-secondary px-2.5 py-1.5 font-mono text-xs text-uf-text outline-none focus:border-[#34D399]"
             />
           </div>
           <div>
-            <label className="mb-1 block text-[11px] text-uf-dim">Random Seed</label>
+            <label className="mb-1 block text-[11px] font-medium text-uf-dim">Random Seed</label>
             <input
               type="number"
               value={randomSeed}
               onChange={(e) => setRandomSeed(parseInt(e.target.value, 10) || 42)}
-              className="w-full rounded border border-uf-border bg-uf-secondary px-2.5 py-1.5 font-mono text-xs text-uf-text"
+              className="w-full rounded-md border border-uf-border bg-uf-secondary px-2.5 py-1.5 font-mono text-xs text-uf-text outline-none focus:border-[#34D399]"
             />
           </div>
           <div>
-            <label className="mb-1 block text-[11px] text-uf-dim">Live Duration (s)</label>
+            <label className="mb-1 block text-[11px] font-medium text-uf-dim">
+              Live Duration (s)
+            </label>
             <input
               type="number"
               min={60}
               max={3600}
               value={duration}
               onChange={(e) => setDuration(parseInt(e.target.value, 10) || 600)}
-              className="w-full rounded border border-uf-border bg-uf-secondary px-2.5 py-1.5 font-mono text-xs text-uf-text"
+              className="w-full rounded-md border border-uf-border bg-uf-secondary px-2.5 py-1.5 font-mono text-xs text-uf-text outline-none focus:border-[#34D399]"
             />
           </div>
           <div>
-            <label className="mb-1 block text-[11px] text-uf-dim">Control Mode</label>
-            <select
+            <label className="mb-1 block text-[11px] font-medium text-uf-dim">Control Mode</label>
+            <Select
               value={controlMode}
-              onChange={(e) => setControlMode(e.target.value as any)}
-              className="w-full rounded border border-uf-border bg-uf-secondary px-2.5 py-1.5 text-xs text-uf-text"
-            >
-              <option value="optimized">AI Optimized</option>
-              <option value="fixed">Fixed-Time Baseline</option>
-            </select>
+              onChange={(val) => setControlMode(val as "fixed" | "optimized")}
+              options={[
+                { value: "optimized", label: "AI Optimized" },
+                { value: "fixed", label: "Fixed-Time Baseline" },
+              ]}
+            />
           </div>
         </div>
 
@@ -166,13 +176,13 @@ export default function ScenarioLabPage() {
           <button
             onClick={handleLaunch}
             disabled={busy}
-            className="flex items-center gap-1.5 rounded bg-blue-600 px-4 py-2 text-xs font-medium text-white hover:bg-blue-500 disabled:opacity-50"
+            className="btn-primary flex items-center gap-1.5 rounded-md px-4 py-2 text-xs font-medium tracking-[0.015em] transition-colors disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5" />
             Launch Live Simulation
           </button>
 
-          <div className="flex items-center gap-2 rounded border border-uf-border bg-uf-secondary px-2.5 py-1">
+          <div className="flex items-center gap-2 rounded-md border border-uf-border bg-uf-secondary px-2.5 py-1">
             <span className="text-[11px] text-uf-dim">Compare horizon:</span>
             <input
               type="number"
@@ -188,14 +198,14 @@ export default function ScenarioLabPage() {
           <button
             onClick={handleCompare}
             disabled={busy}
-            className="flex items-center gap-1.5 rounded border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-medium text-emerald-400 hover:bg-emerald-500/20 disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-md border border-[#34D399]/40 bg-[#34D399]/10 px-4 py-2 text-xs font-medium text-[#6EE7B7] transition-colors hover:bg-[#34D399]/20 disabled:opacity-50"
           >
             <GitCompare className="h-3.5 w-3.5" />
             Run Fixed vs AI Comparison
           </button>
         </div>
 
-        {msg && <div className="mt-3 text-xs text-blue-400">{msg}</div>}
+        {msg && <div className="mt-3 text-xs font-medium text-[#6EE7B7]">{msg}</div>}
       </div>
     </div>
   );

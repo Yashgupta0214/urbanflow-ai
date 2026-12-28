@@ -6,6 +6,7 @@ import { AlertTriangle, CheckCircle2, Radio } from "lucide-react";
 import { api } from "@/lib/api";
 import { friendlyRoadName, sortNamedRoadsFirst } from "@/lib/labels";
 import { useSimStore } from "@/stores/useSimStore";
+import { Select } from "@/components/ui/Select";
 import type { NetworkRoadInfo } from "@/types";
 
 export default function IncidentsPage() {
@@ -72,7 +73,7 @@ export default function IncidentsPage() {
   return (
     <div className="mx-auto max-w-6xl p-6">
       <div className="mb-5">
-        <h1 className="flex items-center gap-2 text-lg font-semibold text-uf-text">
+        <h1 className="flex items-center gap-2 text-lg font-semibold tracking-[0.01em] text-uf-text">
           <AlertTriangle className="h-5 w-5 text-red-400" />
           Incident &amp; Road Closure Management
         </h1>
@@ -85,89 +86,88 @@ export default function IncidentsPage() {
         {/* Form */}
         <form
           onSubmit={handleInject}
-          className="space-y-3 rounded border border-uf-border bg-uf-surface p-4"
+          className="space-y-3 rounded-lg border border-uf-border bg-uf-surface p-4"
         >
-          <div className="text-xs font-semibold uppercase tracking-wider text-uf-muted">
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-uf-muted">
             Inject Incident
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] text-uf-dim">Road Segment</label>
-            <select
+            <label className="mb-1 block text-[11px] font-medium text-uf-dim">Road Segment</label>
+            <Select
               value={edgeId}
-              onChange={(e) => setEdgeId(e.target.value)}
-              className="w-full rounded border border-uf-border bg-uf-secondary px-2.5 py-1.5 text-xs text-uf-text"
-            >
-              {sortNamedRoadsFirst(roads).map((r) => (
-                <option key={r.edge_id} value={r.edge_id}>
-                  {friendlyRoadName(r.name, r.edge_id)}
-                </option>
-              ))}
-            </select>
+              onChange={setEdgeId}
+              options={sortNamedRoadsFirst(roads).map((r) => ({
+                value: r.edge_id,
+                label: friendlyRoadName(r.name, r.edge_id),
+              }))}
+            />
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] text-uf-dim">Incident Type</label>
-            <select
+            <label className="mb-1 block text-[11px] font-medium text-uf-dim">Incident Type</label>
+            <Select
               value={incidentType}
-              onChange={(e) => setIncidentType(e.target.value)}
-              className="w-full rounded border border-uf-border bg-uf-secondary px-2.5 py-1.5 text-xs text-uf-text"
-            >
-              <option value="ACCIDENT">Accident (Lane Block + Slowdown)</option>
-              <option value="PARTIAL_BLOCKAGE">Partial Blockage</option>
-              <option value="FULL_ROAD_CLOSURE">Full Road Closure</option>
-              <option value="CONSTRUCTION">Construction Zone</option>
-            </select>
+              onChange={setIncidentType}
+              options={[
+                { value: "ACCIDENT", label: "Accident (Lane Block + Slowdown)" },
+                { value: "PARTIAL_BLOCKAGE", label: "Partial Blockage" },
+                { value: "FULL_ROAD_CLOSURE", label: "Full Road Closure" },
+                { value: "CONSTRUCTION", label: "Construction Zone" },
+              ]}
+            />
           </div>
 
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="mb-1 block text-[11px] text-uf-dim">Severity</label>
-              <select
+              <label className="mb-1 block text-[11px] font-medium text-uf-dim">Severity</label>
+              <Select
                 value={severity}
-                onChange={(e) => setSeverity(e.target.value)}
-                className="w-full rounded border border-uf-border bg-uf-secondary px-2 py-1.5 text-xs text-uf-text"
-              >
-                <option value="LOW">Low</option>
-                <option value="MODERATE">Moderate</option>
-                <option value="HIGH">High</option>
-                <option value="CRITICAL">Critical</option>
-              </select>
+                onChange={setSeverity}
+                options={[
+                  { value: "LOW", label: "Low" },
+                  { value: "MODERATE", label: "Moderate" },
+                  { value: "HIGH", label: "High" },
+                  { value: "CRITICAL", label: "Critical" },
+                ]}
+              />
             </div>
             <div>
-              <label className="mb-1 block text-[11px] text-uf-dim">Duration (s)</label>
+              <label className="mb-1 block text-[11px] font-medium text-uf-dim">Duration (s)</label>
               <input
                 type="number"
                 min={30}
                 max={1200}
                 value={duration}
                 onChange={(e) => setDuration(parseInt(e.target.value, 10) || 240)}
-                className="w-full rounded border border-uf-border bg-uf-secondary px-2 py-1.5 font-mono text-xs text-uf-text"
+                className="w-full rounded-md border border-uf-border bg-uf-secondary px-2 py-1.5 font-mono text-xs text-uf-text outline-none focus:border-[#34D399]"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] text-uf-dim">Notes (optional)</label>
+            <label className="mb-1 block text-[11px] font-medium text-uf-dim">
+              Notes (optional)
+            </label>
             <input
               type="text"
               value={details}
               onChange={(e) => setDetails(e.target.value)}
               placeholder="e.g. Stalled delivery van blocking right lane"
-              className="w-full rounded border border-uf-border bg-uf-secondary px-2.5 py-1.5 text-xs text-uf-text"
+              className="w-full rounded-md border border-uf-border bg-uf-secondary px-2.5 py-1.5 text-xs text-uf-text outline-none focus:border-[#34D399]"
             />
           </div>
 
           <button
             type="submit"
             disabled={busy || !isRunning}
-            className="flex w-full items-center justify-center gap-1.5 rounded bg-red-600 py-2 text-xs font-medium text-white hover:bg-red-500 disabled:opacity-40"
+            className="flex w-full items-center justify-center gap-1.5 rounded-md bg-[#FF453A] py-2 text-xs font-semibold text-white transition-colors hover:bg-[#ff5c52] disabled:opacity-50"
           >
             <AlertTriangle className="h-3.5 w-3.5" />
-            {busy ? "Injecting..." : "Activate Incident in SUMO"}
+            {busy ? "Injecting…" : "Activate Incident in SUMO"}
           </button>
           {!isRunning && (
-            <div className="text-[11px] text-amber-400">
+            <div className="text-[11px] font-medium text-amber-400">
               Start a live SUMO simulation first.
             </div>
           )}
@@ -175,8 +175,8 @@ export default function IncidentsPage() {
 
         {/* History + Anomalies */}
         <div className="space-y-4 lg:col-span-2">
-          <div className="rounded border border-uf-border bg-uf-surface p-4">
-            <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-uf-muted">
+          <div className="rounded-lg border border-uf-border bg-uf-surface p-4">
+            <div className="mb-3 text-xs font-semibold uppercase tracking-[0.06em] text-uf-muted">
               Incident History ({dbIncidents.length})
             </div>
             {dbIncidents.length === 0 ? (
@@ -184,13 +184,13 @@ export default function IncidentsPage() {
                 No incidents recorded for this simulation.
               </div>
             ) : (
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {dbIncidents.map((inc: any) => (
                   <div
                     key={inc.id}
-                    className={`flex flex-wrap items-center justify-between gap-2 rounded border p-3 text-xs ${
+                    className={`flex flex-wrap items-center justify-between gap-2 rounded-md border p-3 text-xs ${
                       inc.status === "ACTIVE"
-                        ? "border-red-500/40 bg-red-500/10"
+                        ? "border-red-500/35 bg-red-500/10"
                         : "border-uf-border bg-uf-secondary"
                     }`}
                   >
@@ -202,15 +202,18 @@ export default function IncidentsPage() {
                           {inc.severity}
                         </span>
                       </div>
-                      <div className="mt-0.5 text-[11px] text-uf-muted">{inc.details}</div>
+                      <div className="mt-0.5 text-[11px] leading-relaxed text-uf-muted">
+                        {inc.details}
+                      </div>
                       <div className="mt-0.5 font-mono text-[10px] text-uf-dim">
-                        Start: t={inc.start_time.toFixed(0)}s • Affected vehicles: {inc.affected_vehicles} • Status: {inc.status}
+                        Start: t={inc.start_time.toFixed(0)}s • Affected: {inc.affected_vehicles} •{" "}
+                        {inc.status}
                       </div>
                     </div>
                     {inc.status === "ACTIVE" && (
                       <button
                         onClick={() => handleResolve(inc.id)}
-                        className="flex items-center gap-1 rounded bg-emerald-600 px-2.5 py-1.5 text-[11px] font-medium text-white hover:bg-emerald-500"
+                        className="btn-primary flex items-center gap-1 rounded-md px-2.5 py-1.5 text-[11px] font-medium tracking-[0.015em] transition-colors"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" /> Resolve
                       </button>
@@ -221,8 +224,8 @@ export default function IncidentsPage() {
             )}
           </div>
 
-          <div className="rounded border border-uf-border bg-uf-surface p-4">
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-uf-muted">
+          <div className="rounded-lg border border-uf-border bg-uf-surface p-4">
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-uf-muted">
               <Radio className="h-3.5 w-3.5 text-amber-400" />
               Simulated Traffic Sensor Anomaly Detections
             </div>
@@ -235,13 +238,13 @@ export default function IncidentsPage() {
                 {anomalies.map((a, i) => (
                   <div
                     key={i}
-                    className="rounded border border-amber-500/30 bg-amber-500/10 p-2 text-[11px]"
+                    className="rounded-md border border-amber-500/30 bg-amber-500/10 p-2.5 text-[11px]"
                   >
-                    <div className="flex justify-between font-mono text-amber-300">
+                    <div className="flex justify-between font-mono font-medium text-amber-400">
                       <span>Edge {a.edge_id}</span>
                       <span>t={a.sim_time}s</span>
                     </div>
-                    <div className="text-uf-muted">{a.reason}</div>
+                    <div className="mt-0.5 text-uf-muted">{a.reason}</div>
                   </div>
                 ))}
               </div>

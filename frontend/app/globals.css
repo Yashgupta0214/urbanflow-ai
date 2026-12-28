@@ -2,40 +2,266 @@
 @tailwind components;
 @tailwind utilities;
 
+:root,
+html.dark {
+  color-scheme: dark;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --uf-bg: #07080a;
+  --uf-surface: #12151b;
+  --uf-secondary: #1a1e26;
+  --uf-elevated: #232833;
+  --uf-border: #2b3240;
+  --uf-text: #f3f4f6;
+  --uf-muted: #b0b7c3;
+  --uf-dim: #8b95a5;
+  --uf-glass: rgba(16, 19, 24, 0.86);
+  --uf-glass-strong: rgba(16, 19, 24, 0.94);
+  --uf-glass-border: rgba(255, 255, 255, 0.12);
+  --uf-glass-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.82);
+  --uf-nav-bg: rgba(11, 13, 17, 0.94);
+  --uf-subtle: rgba(255, 255, 255, 0.06);
+  --uf-subtle-hover: rgba(255, 255, 255, 0.12);
+  --uf-divider: rgba(255, 255, 255, 0.1);
+}
+
+html.light {
+  color-scheme: light;
+  --uf-bg: #f3f5f8;
+  --uf-surface: #ffffff;
+  --uf-secondary: #eef1f5;
+  --uf-elevated: #e5e9f0;
+  --uf-border: #d5dbe3;
+  --uf-text: #0f172a;
+  --uf-muted: #334155;
+  --uf-dim: #475569;
+  --uf-glass: rgba(255, 255, 255, 0.88);
+  --uf-glass-strong: rgba(255, 255, 255, 0.95);
+  --uf-glass-border: rgba(15, 23, 42, 0.1);
+  --uf-glass-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.16);
+  --uf-nav-bg: rgba(255, 255, 255, 0.94);
+  --uf-subtle: rgba(15, 23, 42, 0.05);
+  --uf-subtle-hover: rgba(15, 23, 42, 0.1);
+  --uf-divider: rgba(15, 23, 42, 0.1);
+}
+
+html {
+  font-size: 110%;
+}
+
 html,
 body {
-  background-color: #0b0f14;
-  color: #f1f5f9;
-  font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+  background-color: var(--uf-bg);
+  color: var(--uf-text);
+  letter-spacing: 0.012em;
   overflow-x: hidden;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
-/* Custom restrained scrollbars for command panels */
+/* Frosted map glass (adapts automatically to dark & light modes) */
+.maps-glass {
+  background: var(--uf-glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--uf-glass-border);
+  box-shadow: var(--uf-glass-shadow);
+}
+
+.maps-glass-strong {
+  background: var(--uf-glass-strong);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid var(--uf-glass-border);
+  box-shadow: var(--uf-glass-shadow);
+}
+
+.maps-nav {
+  background: var(--uf-nav-bg);
+  border-bottom: 1px solid var(--uf-divider);
+}
+
+/* Light-mode safety polish for any hardcoded dark-glass Tailwind utilities */
+html.light .maps-glass .text-white,
+html.light .maps-glass-strong .text-white,
+html.light .maps-nav .text-white {
+  color: #0f172a;
+}
+html.light .maps-glass .bg-white\/\[0\.04\],
+html.light .maps-glass-strong .bg-white\/\[0\.04\],
+html.light .maps-nav .bg-white\/\[0\.04\],
+html.light .maps-glass .bg-white\/\[0\.05\],
+html.light .maps-glass-strong .bg-white\/\[0\.05\],
+html.light .maps-nav .bg-white\/\[0\.05\],
+html.light .maps-glass .bg-white\/\[0\.06\],
+html.light .maps-glass-strong .bg-white\/\[0\.06\],
+html.light .maps-nav .bg-white\/\[0\.06\],
+html.light .maps-glass .bg-white\/\[0\.03\],
+html.light .maps-glass-strong .bg-white\/\[0\.03\] {
+  background-color: rgba(15, 23, 42, 0.05);
+}
+html.light .maps-glass .bg-white\/15,
+html.light .maps-glass-strong .bg-white\/15,
+html.light .maps-nav .bg-white\/\[0\.14\],
+html.light .maps-glass .bg-white\/10,
+html.light .maps-glass-strong .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.1);
+}
+html.light .maps-glass .bg-white\/\[0\.14\],
+html.light .maps-glass-strong .bg-white\/\[0\.14\] {
+  background-color: rgba(15, 23, 42, 0.18);
+}
+html.light .maps-glass .border-white\/10,
+html.light .maps-glass-strong .border-white\/10,
+html.light .maps-glass .border-white\/\[0\.08\],
+html.light .maps-glass-strong .border-white\/\[0\.08\],
+html.light .maps-glass .border-white\/\[0\.07\],
+html.light .maps-glass-strong .border-white\/\[0\.07\],
+html.light .maps-glass .border-white\/\[0\.06\],
+html.light .maps-glass-strong .border-white\/\[0\.06\] {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+html.light .maps-glass .ring-white\/\[0\.07\],
+html.light .maps-nav .ring-white\/\[0\.07\],
+html.light .maps-glass .ring-white\/\[0\.08\],
+html.light .maps-nav .ring-white\/\[0\.08\] {
+  --tw-ring-color: rgba(15, 23, 42, 0.1);
+}
+html.light .maps-glass .bg-white\/10.h-3,
+html.light .maps-glass .bg-white\/15.h-3,
+html.light .maps-glass .bg-white\/15.h-2\.5,
+html.light .maps-glass-strong .bg-white\/15.h-3 {
+  background-color: rgba(15, 23, 42, 0.14);
+}
+html.light .maps-glass-strong select option {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+html.light .maps-glass-strong .bg-\[\#34D399\] {
+  color: #042416 !important;
+}
+
+/* Primary action button (fresh mint on black in dark mode, calm emerald on white in light mode) */
+html.dark .btn-primary {
+  background-color: #34d399;
+  color: #042416;
+}
+html.dark .btn-primary:hover {
+  background-color: #4ade9e;
+}
+html.light .btn-primary {
+  background-color: #059669;
+  color: #ffffff;
+}
+html.light .btn-primary:hover {
+  background-color: #047857;
+}
+html.light .maps-glass-strong .bg-\[\#30D158\] {
+  color: #052e14 !important;
+}
+/* Global light-mode semantic text contrast (fixes pale pastels on white across all pages) */
+html.light .text-\[\#6EE7B7\] {
+  color: #047857;
+}
+html.light .text-\[\#30D158\] {
+  color: #15803d;
+}
+html.light .text-\[\#FF6961\] {
+  color: #b91c1c;
+}
+html.light .text-\[\#A7F3D0\] {
+  color: #065f46;
+}
+html.light .text-emerald-400,
+html.light .text-emerald-300 {
+  color: #047857;
+}
+html.light .text-amber-400,
+html.light .text-amber-300,
+html.light .text-amber-200 {
+  color: #b45309;
+}
+html.light .text-red-400,
+html.light .text-red-300 {
+  color: #b91c1c;
+}
+html.light .text-sky-400,
+html.light .text-blue-400 {
+  color: #0369a1;
+}
+html.light .text-uf-free {
+  color: #15803d;
+}
+html.light .text-uf-moderate {
+  color: #b45309;
+}
+html.light .text-uf-congested {
+  color: #b91c1c;
+}
+html.light input[type="range"].maps-slider {
+  background: rgba(15, 23, 42, 0.14);
+}
+
+/* Subtle native-style scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0f14;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #263241;
-  border-radius: 3px;
+  background: var(--uf-border);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--uf-dim);
 }
 
+/* Hidden scrollbar utility (keeps scroll functional) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Floating zoom controls (minimal rounding, adapts to theme) */
 .maplibregl-ctrl-bottom-right {
-  bottom: 64px !important;
-  right: 8px !important;
+  bottom: 16px !important;
+  right: 12px !important;
 }
 .maplibregl-ctrl-group {
-  background: #111923 !important;
-  border: 1px solid #263241 !important;
+  background: var(--uf-glass) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  border: 1px solid var(--uf-glass-border) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: var(--uf-glass-shadow) !important;
 }
-.maplibregl-ctrl-group button {
-  filter: invert(0.9);
+html.dark .maplibregl-ctrl-group button {
+  filter: invert(0.92);
+  width: 38px !important;
+  height: 38px !important;
+}
+html.light .maplibregl-ctrl-group button {
+  filter: none;
+  width: 38px !important;
+  height: 38px !important;
+}
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--uf-divider) !important;
+}
+
+.maplibregl-ctrl-attrib {
+  background: var(--uf-glass) !important;
+  color: var(--uf-dim) !important;
+  font-size: 9px !important;
+  border-radius: 6px !important;
+  margin: 0 4px 4px 0 !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--uf-muted) !important;
 }
 
 .uf-hover-popup .maplibregl-popup-content {
@@ -44,5 +270,36 @@ body {
   box-shadow: none !important;
 }
 .uf-hover-popup .maplibregl-popup-tip {
-  border-top-color: #334155 !important;
+  border-top-color: var(--uf-border) !important;
+}
+
+/* Crisp thin range slider */
+input[type="range"].maps-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--uf-subtle-hover);
+  outline: none;
+}
+input[type="range"].maps-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #34d399;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+/* Consistent subtle elevation & card polish across every page */
+html.dark .bg-uf-surface.border-uf-border,
+html.dark .bg-uf-surface.rounded-lg {
+  box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.65);
+}
+html.light .bg-uf-surface.border-uf-border,
+html.light .bg-uf-surface.rounded-lg {
+  box-shadow: 0 4px 16px -8px rgba(15, 23, 42, 0.12);
 }

@@ -6,6 +6,7 @@ import { Radio, Siren, XCircle } from "lucide-react";
 import { api } from "@/lib/api";
 import { friendlyRoadName, sortNamedRoadsFirst } from "@/lib/labels";
 import { useSimStore } from "@/stores/useSimStore";
+import { Select } from "@/components/ui/Select";
 import type { NetworkRoadInfo } from "@/types";
 
 export default function EmergencyPage() {
@@ -72,12 +73,13 @@ export default function EmergencyPage() {
   return (
     <div className="mx-auto max-w-6xl p-6">
       <div className="mb-5">
-        <h1 className="flex items-center gap-2 text-lg font-semibold text-uf-text">
-          <Siren className="h-5 w-5 text-blue-400" />
+        <h1 className="flex items-center gap-2 text-lg font-semibold tracking-[0.01em] text-uf-text">
+          <Siren className="h-5 w-5 text-[#6EE7B7]" />
           Emergency Dispatch &amp; Green Corridor
         </h1>
         <p className="text-xs text-uf-muted">
-          Simulation-only emergency routing with network-aware Dijkstra and safe SUMO phase preemption.
+          Simulation-only emergency routing with network-aware Dijkstra and safe SUMO phase
+          preemption.
         </p>
       </div>
 
@@ -85,76 +87,76 @@ export default function EmergencyPage() {
         {/* Dispatch Form */}
         <form
           onSubmit={handleDispatch}
-          className="rounded border border-uf-border bg-uf-surface p-4 space-y-3"
+          className="space-y-3 rounded-lg border border-uf-border bg-uf-surface p-4"
         >
-          <div className="text-xs font-semibold uppercase tracking-wider text-uf-muted">
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-uf-muted">
             Dispatch Emergency Vehicle
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] text-uf-dim">Vehicle Type</label>
-            <select
+            <label className="mb-1 block text-[11px] font-medium text-uf-dim">Vehicle Type</label>
+            <Select
               value={vehicleType}
-              onChange={(e) => setVehicleType(e.target.value as any)}
-              className="w-full rounded border border-uf-border bg-uf-secondary px-2.5 py-1.5 text-xs text-uf-text"
-            >
-              <option value="ambulance">Ambulance</option>
-              <option value="fire_engine">Fire Engine</option>
-            </select>
+              onChange={(val) => setVehicleType(val as "ambulance" | "fire_engine")}
+              options={[
+                { value: "ambulance", label: "Ambulance" },
+                { value: "fire_engine", label: "Fire Engine" },
+              ]}
+            />
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] text-uf-dim">Origin Entry Road</label>
-            <select
+            <label className="mb-1 block text-[11px] font-medium text-uf-dim">
+              Origin Entry Road
+            </label>
+            <Select
               value={originEdge}
-              onChange={(e) => setOriginEdge(e.target.value)}
-              className="w-full rounded border border-uf-border bg-uf-secondary px-2.5 py-1.5 text-xs text-uf-text"
-            >
-              {(entryEdges.length ? entryEdges : sortedRoads).map((r) => (
-                <option key={r.edge_id} value={r.edge_id}>
-                  {friendlyRoadName(r.name, r.edge_id)}
-                </option>
-              ))}
-            </select>
+              onChange={setOriginEdge}
+              options={(entryEdges.length ? entryEdges : sortedRoads).map((r) => ({
+                value: r.edge_id,
+                label: friendlyRoadName(r.name, r.edge_id),
+              }))}
+            />
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] text-uf-dim">Destination Road</label>
-            <select
+            <label className="mb-1 block text-[11px] font-medium text-uf-dim">
+              Destination Road
+            </label>
+            <Select
               value={destEdge}
-              onChange={(e) => setDestEdge(e.target.value)}
-              className="w-full rounded border border-uf-border bg-uf-secondary px-2.5 py-1.5 text-xs text-uf-text"
-            >
-              {(exitEdges.length ? exitEdges : sortedRoads).map((r) => (
-                <option key={r.edge_id} value={r.edge_id}>
-                  {friendlyRoadName(r.name, r.edge_id)}
-                </option>
-              ))}
-            </select>
+              onChange={setDestEdge}
+              options={(exitEdges.length ? exitEdges : sortedRoads).map((r) => ({
+                value: r.edge_id,
+                label: friendlyRoadName(r.name, r.edge_id),
+              }))}
+            />
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2 pt-1">
             <button
               type="button"
               onClick={handlePreviewRoute}
-              className="rounded border border-blue-500/40 bg-blue-500/10 py-2 text-xs font-medium text-blue-400 hover:bg-blue-500/20"
+              className="rounded-md border border-[#34D399]/40 bg-[#34D399]/10 py-2 text-xs font-medium text-[#6EE7B7] transition-colors hover:bg-[#34D399]/20"
             >
-              Preview Alt Route
+              Preview Route
             </button>
             <button
               type="submit"
               disabled={busy || !isRunning}
-              className="flex items-center justify-center gap-1.5 rounded bg-blue-600 py-2 text-xs font-medium text-white hover:bg-blue-500 disabled:opacity-40"
+              className="btn-primary flex items-center justify-center gap-1.5 rounded-md py-2 text-xs font-medium tracking-[0.015em] transition-colors disabled:opacity-50"
             >
               <Siren className="h-3.5 w-3.5" />
-              {busy ? "Sending..." : "Dispatch"}
+              {busy ? "Sending…" : "Dispatch"}
             </button>
           </div>
 
           {routePreview && (
-            <div className="space-y-1.5 rounded border border-uf-border bg-uf-secondary p-2.5 text-[11px]">
+            <div className="space-y-1.5 rounded-md border border-uf-border bg-uf-secondary p-3 text-[11px]">
               <div className="font-semibold text-uf-text">Alternative Route Recommendation</div>
-              <div className="text-uf-muted">{routePreview.recommendation_reason}</div>
+              <div className="leading-relaxed text-uf-muted">
+                {routePreview.recommendation_reason}
+              </div>
               <div className="font-mono text-[10px] text-emerald-400">
                 Recommended: {routePreview.edges?.join(" → ")}
               </div>
@@ -171,15 +173,15 @@ export default function EmergencyPage() {
           )}
 
           {!isRunning && (
-            <div className="text-[11px] text-amber-400">
+            <div className="text-[11px] font-medium text-amber-400">
               Start a live SUMO simulation first to dispatch vehicles.
             </div>
           )}
         </form>
 
         {/* Missions List */}
-        <div className="lg:col-span-2 rounded border border-uf-border bg-uf-surface p-4">
-          <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-uf-muted">
+        <div className="rounded-lg border border-uf-border bg-uf-surface p-4 lg:col-span-2">
+          <div className="mb-3 text-xs font-semibold uppercase tracking-[0.06em] text-uf-muted">
             Active &amp; Completed Missions ({missions.length})
           </div>
           {missions.length === 0 ? (
@@ -187,15 +189,15 @@ export default function EmergencyPage() {
               No emergency missions dispatched in the current simulation session.
             </div>
           ) : (
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               {missions.map((m) => {
                 const active = !["COMPLETED", "CANCELLED", "FAILED"].includes(m.status);
                 return (
                   <div
                     key={m.id}
-                    className={`rounded border p-3 text-xs ${
+                    className={`rounded-md border p-3.5 text-xs ${
                       active
-                        ? "border-blue-500/40 bg-blue-500/10"
+                        ? "border-[#34D399]/35 bg-[#34D399]/10"
                         : "border-uf-border bg-uf-secondary"
                     }`}
                   >
@@ -205,32 +207,38 @@ export default function EmergencyPage() {
                         <span className="font-mono text-uf-muted">({m.vehicle_id})</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="rounded border border-uf-border bg-uf-bg px-2 py-0.5 font-mono text-[10px] text-blue-400">
+                        <span className="rounded border border-uf-border bg-uf-bg px-2 py-0.5 font-mono text-[10px] font-semibold text-[#6EE7B7]">
                           {m.status}
                         </span>
                         {active && (
                           <button
                             onClick={() => handleCancel(m.id)}
-                            className="flex items-center gap-1 rounded border border-red-500/40 px-2 py-0.5 text-[10px] text-red-400 hover:bg-red-500/20"
+                            className="flex items-center gap-1 rounded border border-red-500/40 px-2 py-0.5 text-[10px] font-medium text-red-400 hover:bg-red-500/15"
                           >
                             <XCircle className="h-3 w-3" /> Cancel
                           </button>
                         )}
                       </div>
                     </div>
-                    <div className="mt-1.5 text-[11px] text-uf-muted">{m.explanation}</div>
+                    <div className="mt-1.5 text-[11px] leading-relaxed text-uf-muted">
+                      {m.explanation}
+                    </div>
                     <div className="mt-2 flex flex-wrap gap-4 font-mono text-[10px] text-uf-dim">
-                      <span>Route: {m.route.join(" → ")}</span>
-                      <span>ETA: {m.estimated_arrival ? `t=${m.estimated_arrival.toFixed(0)}s` : "—"}</span>
-                      <span>Actual: {m.actual_travel_time ? `${m.actual_travel_time.toFixed(1)}s` : "—"}</span>
+                      <span>{m.route.length} segments</span>
+                      <span>
+                        ETA: {m.estimated_arrival ? `t=${m.estimated_arrival.toFixed(0)}s` : "—"}
+                      </span>
+                      <span>
+                        Actual: {m.actual_travel_time ? `${m.actual_travel_time.toFixed(1)}s` : "—"}
+                      </span>
                     </div>
                     {m.upcoming_intersections?.length > 0 && (
                       <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
-                        <Radio className="h-3 w-3 text-blue-400" />
+                        <Radio className="h-3 w-3 text-[#6EE7B7]" />
                         {m.upcoming_intersections.map((u) => (
                           <span
                             key={u.tls_id}
-                            className="rounded border border-blue-500/30 bg-uf-bg px-1.5 py-0.5 font-mono text-blue-400"
+                            className="rounded border border-[#34D399]/30 bg-uf-bg px-1.5 py-0.5 font-mono text-[#6EE7B7]"
                           >
                             TLS {u.tls_id}: {u.priority_status}
                           </span>
