@@ -900,13 +900,13 @@ export function CityMap() {
     };
   }, [setSelected]);
 
+  const lastRoadDrawRef = useRef<{ t: number; inc: number }>({ t: -1, inc: -1 });
+
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady || !staticRoadsRef.current || !staticIntersRef.current) return;
 
-    const dynRoads = buildDynamicRoadsFC(staticRoadsRef.current, snapshot);
-    (map.getSource("traffic-density-src") as maplibregl.GeoJSONSource | undefined)?.setData(dynRoads as any);
-    (map.getSource("predicted-src") as maplibregl.GeoJSONSource | undefined)?.setData(dynRoads as any);
+    // Always update live vehicles & signals immediately for smooth motion
     (map.getSource("vehicles-src") as maplibregl.GeoJSONSource | undefined)?.setData(buildVehiclesFC(snapshot) as any);
     (map.getSource("signals-src") as maplibregl.GeoJSONSource | undefined)?.setData(
       buildSignalsFC(staticIntersRef.current, snapshot) as any
@@ -917,6 +917,20 @@ export function CityMap() {
     (map.getSource("emergency-src") as maplibregl.GeoJSONSource | undefined)?.setData(
       buildEmergencyRoutesFC(snapshot) as any
     );
+
+    // Only rebuild the 461-edge congestion GeoJSON every ~2 sim seconds or when incidents change
+    const simT = snapshot?.sim_time ?? 0;
+    const incCount = snapshot?.incidents?.length ?? 0;
+    if (
+      lastRoadDrawRef.current.t < 0 ||
+      Math.abs(simT - lastRoadDrawRef.current.t) >= 2 ||
+      incCount !== lastRoadDrawRef.current.inc
+    ) {
+      lastRoadDrawRef.current = { t: simT, inc: incCount };
+      const dynRoads = buildDynamicRoadsFC(staticRoadsRef.current, snapshot);
+      (map.getSource("traffic-density-src") as maplibregl.GeoJSONSource | undefined)?.setData(dynRoads as any);
+      (map.getSource("predicted-src") as maplibregl.GeoJSONSource | undefined)?.setData(dynRoads as any);
+    }
   }, [snapshot, mapReady]);
 
   useEffect(() => {
