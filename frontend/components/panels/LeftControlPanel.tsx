@@ -264,6 +264,7 @@ export function LeftControlPanel() {
   return (
     <aside className="maps-glass-strong no-scrollbar absolute left-3 top-3 z-20 flex max-h-[calc(100%-24px)] w-[18.5rem] flex-col gap-2.5 overflow-y-auto rounded-lg p-3.5">
       {/* Simulation Controls */}
+<<<<<<< HEAD
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -290,6 +291,14 @@ export function LeftControlPanel() {
               <ChevronLeft className="h-3.5 w-3.5" />
             </button>
           </div>
+=======
+      <div>
+        <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-uf-muted">
+          <span>Simulation Control</span>
+          <span className="font-mono text-[10px] text-uf-dim">
+            {snapshot ? snapshot.status + " " + snapshot.sim_time + "s" : activeSimId?.slice(-6) ?? "no session"}
+          </span>
+>>>>>>> 88d825055933cfe217125cb477917a1a6b71c26d
         </div>
 
         {/* Scenario dropdown */}

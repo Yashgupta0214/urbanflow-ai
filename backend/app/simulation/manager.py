@@ -189,6 +189,10 @@ class SimulationManager:
     def _store_status(self, sim_id: str, status: dict[str, Any]) -> None:
         with self._lock:
             self._statuses[sim_id] = status
+            # Reconnecting clients need status changes even after the last tick.
+            snapshot = self._snapshots.get(sim_id)
+            if snapshot is not None:
+                self._snapshots[sim_id] = {**snapshot, "status": status["status"]}
 
     def get_snapshot(self, sim_id: str) -> dict[str, Any] | None:
         with self._lock:
