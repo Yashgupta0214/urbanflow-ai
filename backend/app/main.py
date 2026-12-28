@@ -54,6 +54,7 @@ app.add_middleware(
         "http://127.0.0.1:3001",
         "http://localhost:3001",
     ],
+    allow_origin_regex=r"https://.*\.up\.railway\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
