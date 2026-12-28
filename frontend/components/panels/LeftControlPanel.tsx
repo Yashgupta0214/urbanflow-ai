@@ -248,10 +248,10 @@ export function LeftControlPanel() {
           <button
             onClick={handleStart}
             disabled={busy || !scenarios.length}
-            className="col-span-2 flex items-center justify-center gap-1 rounded bg-blue-600 px-2 py-1.5 text-xs font-medium text-white hover:bg-blue-500 disabled:opacity-50"
+            className="col-span-2 flex items-center justify-center gap-1 rounded bg-blue-600 px-2 py-1.5 text-xs font-medium text-white hover:bg-blue-500 disabled:opacity-60"
           >
             <Play className="h-3.5 w-3.5" />
-            Start
+            {busy ? "Starting..." : "Start"}
           </button>
           <button
             onClick={handlePauseResume}

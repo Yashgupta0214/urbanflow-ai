@@ -153,15 +153,17 @@ class SimulationWorker(threading.Thread):
     def _prepare_route_file(self) -> Path:
         from generate_demand import generate_routes
 
-        tmp_dir = PROJECT_ROOT / "simulation" / "tmp"
-        tmp_dir.mkdir(parents=True, exist_ok=True)
-        route_path = tmp_dir / f"{self.simulation_id}.rou.xml"
-        generate_routes(
-            route_path,
-            vehicle_count=self.vehicle_demand,
-            seed=self.random_seed,
-            duration=self.duration,
-        )
+        cache_dir = PROJECT_ROOT / "simulation" / "tmp"
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        # Cache deterministic (vehicles, seed, duration) route files so Start is instant (<10ms)
+        route_path = cache_dir / f"routes_{self.vehicle_demand}_{self.random_seed}_{self.duration}.rou.xml"
+        if not route_path.exists() or route_path.stat().st_size < 500:
+            generate_routes(
+                route_path,
+                vehicle_count=self.vehicle_demand,
+                seed=self.random_seed,
+                duration=self.duration,
+            )
         return route_path
 
     def _load_scenario_schedule(self) -> None:
@@ -312,13 +314,6 @@ class SimulationWorker(threading.Thread):
             try:
                 if self._traci is not None:
                     self._traci.getConnection(self._traci_label).close()
-            except Exception:
-                pass
-            # Clean up temp route file
-            try:
-                tmp_route = PROJECT_ROOT / "simulation" / "tmp" / f"{self.simulation_id}.rou.xml"
-                if tmp_route.exists():
-                    tmp_route.unlink()
             except Exception:
                 pass
 
