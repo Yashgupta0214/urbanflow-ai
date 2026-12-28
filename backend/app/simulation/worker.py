@@ -252,7 +252,7 @@ class SimulationWorker(threading.Thread):
 
                 # Collect raw state from SUMO/TraCI
                 vehicles_data = self._collect_vehicles(conn)
-                self._collect_roads(conn)
+                self._collect_roads(conn, vehicles_data)
                 self._collect_signals(conn)
 
                 # Track arrivals & completed trip delays
@@ -287,7 +287,7 @@ class SimulationWorker(threading.Thread):
                 self.on_snapshot(snapshot)
 
                 now_mono = time.monotonic()
-                if not self.headless_batch and (now_mono - self._last_ws_emit) >= 0.25:
+                if not self.headless_batch and (self.sim_time <= 2 * settings.SUMO_STEP_LENGTH or now_mono - self._last_ws_emit >= 0.25):
                     self._last_ws_emit = now_mono
                     ws_hub.broadcast_threadsafe(
                         self.simulation_id,
@@ -310,8 +310,12 @@ class SimulationWorker(threading.Thread):
                     target_dt = max(0.08, (1.0 / max(settings.SIMULATION_UPDATE_HZ, 0.5)) / self.speed_multiplier)
                     elapsed = time.monotonic() - t0
                     sleep_s = target_dt - elapsed
+                    # Publish a second position promptly so the first car can move.
+                    # Wake on commands instead of delaying stop/restart until the next tick.
+                    if self.sim_time <= settings.SUMO_STEP_LENGTH:
+                        sleep_s = min(sleep_s, 0.12)
                     if sleep_s > 0.01:
-                        time.sleep(sleep_s)
+                        self._drain_commands(conn, timeout=sleep_s)
 
             final_status = "STOPPED" if self._stop_requested else "COMPLETED"
             self._set_status(final_status)
@@ -333,10 +337,11 @@ class SimulationWorker(threading.Thread):
                     process.kill()
                     process.wait()
 
-    def _drain_commands(self, conn: Any) -> None:
+    def _drain_commands(self, conn: Any, timeout: float = 0.0) -> None:
         while True:
             try:
-                cmd = self.command_queue.get_nowait()
+                cmd = self.command_queue.get(timeout=timeout)
+                timeout = 0.0
             except queue.Empty:
                 break
             try:
@@ -791,11 +796,14 @@ class SimulationWorker(threading.Thread):
                 continue
         return vehicles
 
-    def _collect_roads(self, conn: Any) -> None:
+    def _collect_roads(self, conn: Any, vehicles: list[dict[str, Any]]) -> None:
+        # If a vehicle lookup failed, query all roads to avoid missing its traffic.
+        complete = len(vehicles) == len(conn.vehicle.getIDList())
+        occupied = {v["edge_id"] for v in vehicles}
         new_states: dict[str, dict[str, Any]] = {}
         for eid, meta in self.network.roads.items():
             try:
-                veh_count = int(conn.edge.getLastStepVehicleNumber(eid))
+                veh_count = 0 if complete and eid not in occupied else int(conn.edge.getLastStepVehicleNumber(eid))
                 if veh_count == 0:
                     # Fast path: skip 4 extra TraCI socket calls for empty edges (~80% fewer IPC calls!)
                     mean_speed, occupancy, queue_count, wait_time = meta.speed_limit, 0.0, 0, 0.0

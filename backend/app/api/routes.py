@@ -114,7 +114,7 @@ def update_runtime_settings(payload: SettingsUpdateRequest) -> dict[str, Any]:
 # Simulations
 # ---------------------------------------------------------------------------
 @router.post("/simulations", status_code=201)
-def create_simulation(payload: SimulationCreate) -> dict[str, Any]:
+def create_simulation(payload: SimulationCreate, start: bool = False) -> dict[str, Any]:
     ok, info = sim_manager.sumo_status()
     if not ok:
         raise HTTPException(
@@ -124,7 +124,7 @@ def create_simulation(payload: SimulationCreate) -> dict[str, Any]:
     sc = get_scenario(payload.scenario_id)
     if sc is None:
         raise HTTPException(status_code=404, detail=f"Scenario not found: {payload.scenario_id}")
-    return sim_manager.create_simulation(
+    created = sim_manager.create_simulation(
         name=payload.name,
         scenario_id=payload.scenario_id,
         control_mode=payload.control_mode,
@@ -133,6 +133,9 @@ def create_simulation(payload: SimulationCreate) -> dict[str, Any]:
         duration=payload.duration,
         speed_multiplier=payload.speed_multiplier,
     )
+    if start:
+        created.update(start_simulation(created['id']))
+    return created
 
 
 @router.get("/simulations")

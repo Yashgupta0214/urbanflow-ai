@@ -50,7 +50,7 @@ export const api = {
     vehicle_demand?: number;
     duration?: number;
     speed_multiplier?: number;
-  }) => request<any>("/simulations", { method: "POST", body: JSON.stringify(body) }),
+  }, start = false) => request<any>(start ? "/simulations?start=true" : "/simulations", { method: "POST", body: JSON.stringify(body) }),
   startSimulation: (id: string) => request<any>(`/simulations/${id}/start`, { method: "POST" }),
   pauseSimulation: (id: string) => request<any>(`/simulations/${id}/pause`, { method: "POST" }),
   resumeSimulation: (id: string) => request<any>(`/simulations/${id}/resume`, { method: "POST" }),

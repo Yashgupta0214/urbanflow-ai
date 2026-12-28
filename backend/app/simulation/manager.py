@@ -73,7 +73,6 @@ class SimulationManager:
             )
             db.add(sim)
             db.commit()
-            db.refresh(sim)
             return self._sim_to_dict(sim)
 
     def start_simulation(self, sim_id: str, headless_batch: bool = False) -> dict[str, Any]:

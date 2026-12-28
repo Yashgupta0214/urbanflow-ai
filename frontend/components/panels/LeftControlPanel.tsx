@@ -94,7 +94,9 @@ export function LeftControlPanel() {
   const isPaused = snapshot?.status === "PAUSED";
   const currentMode = snapshot?.control_mode ?? controlMode;
 
+  const [starting, setStarting] = useState(false);
   const handleStart = async () => {
+    setStarting(true);
     setBusy(true);
     setLastError(null);
     try {
@@ -106,13 +108,13 @@ export function LeftControlPanel() {
         vehicle_demand: sc?.vehicle_demand ?? 120,
         duration: sc?.duration ?? 900,
         speed_multiplier: speedMultiplier,
-      });
+      }, true);
       setActiveSimId(created.id);
       setWaitingForTraffic(true);
-      await api.startSimulation(created.id);
     } catch (e: any) {
       setLastError(e.message || "Failed to start simulation");
     } finally {
+      setStarting(false);
       setBusy(false);
     }
   };
@@ -266,7 +268,7 @@ export function LeftControlPanel() {
             className="col-span-2 flex items-center justify-center gap-1 rounded bg-blue-600 px-2 py-1.5 text-xs font-medium text-white hover:bg-blue-500 disabled:opacity-60"
           >
             <Play className="h-3.5 w-3.5" />
-            {waitingForTraffic ? "Connecting..." : busy && !isRunning && !isPaused ? "Starting..." : "Start"}
+            {starting || waitingForTraffic ? "Starting..." : isRunning || isPaused ? "Restart" : "Start"}
           </button>
           <button
             onClick={handlePauseResume}
