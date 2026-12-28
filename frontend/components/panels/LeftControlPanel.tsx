@@ -44,7 +44,7 @@ export function LeftControlPanel() {
   const [eventBusy, setEventBusy] = useState(false);
   const [eventFeedback, setEventFeedback] = useState<string | null>(null);
 
-  const { data: scenarios = [] } = useQuery<ScenarioConfig[]>({
+  const { data: scenarios = [], isError: scenariosFailed, isPending: scenariosLoading, refetch: reloadScenarios } = useQuery<ScenarioConfig[]>({
     queryKey: ["scenarios"],
     queryFn: api.scenarios,
   });
@@ -226,21 +226,28 @@ export function LeftControlPanel() {
         <label className="mb-1 block text-[11px] text-uf-dim">Scenario</label>
         <select
           value={scenarioId}
+          disabled={!scenarios.length}
           onChange={(e) => setScenarioId(e.target.value)}
           className="mb-2 w-full rounded border border-uf-border bg-uf-secondary px-2 py-1.5 text-xs text-uf-text outline-none focus:border-blue-500"
         >
+          {!scenarios.length && <option value="">{scenariosLoading ? "Loading scenarios…" : "Scenarios unavailable"}</option>}
           {scenarios.map((sc) => (
             <option key={sc.scenario_id} value={sc.scenario_id}>
               {sc.name} ({sc.vehicle_demand} veh)
             </option>
           ))}
         </select>
+        {scenariosFailed && (
+          <button className="mb-2 text-left text-xs text-red-400" onClick={() => reloadScenarios()}>
+            Backend connection failed. Retry
+          </button>
+        )}
 
         {/* Primary buttons */}
         <div className="grid grid-cols-4 gap-1">
           <button
             onClick={handleStart}
-            disabled={busy}
+            disabled={busy || !scenarios.length}
             className="col-span-2 flex items-center justify-center gap-1 rounded bg-blue-600 px-2 py-1.5 text-xs font-medium text-white hover:bg-blue-500 disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5" />

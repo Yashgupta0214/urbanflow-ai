@@ -304,7 +304,7 @@ Set `BACKEND_URL` on the frontend service to the backend service's public Railwa
 BACKEND_URL=https://urbanflow-backend-production.up.railway.app
 ```
 
-The frontend proxies `/api/v1/*` and WebSocket traffic through the backend URL. A public backend URL is the recommended setup. On the backend service, set `CORS_ORIGINS` to the frontend public URL if using a custom domain.
+The frontend reads `BACKEND_URL` when its server starts and proxies `/api/v1/*` and WebSocket traffic through it. In Railway, use the actual backend service URL (or a reference variable such as `http://${{backend.RAILWAY_PRIVATE_DOMAIN}}:8000` if the backend service is named `backend` and its `PORT` is set to `8000`). The frontend start command must be `npm start`. Check `/api/v1/health` and `/api/v1/scenarios` on the frontend's public domain after deployment. On the backend service, set `CORS_ORIGINS` to the frontend public URL if using a custom domain.
 
 ---
 
