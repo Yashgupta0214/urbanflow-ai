@@ -41,27 +41,34 @@ export function useSimSocket() {
     let closedByUser = false;
     lastSeqRef.current = 0;
 
-    // Fetch the first frame while the socket connects, including on proxies without upgrades.
-    let pollTimer: ReturnType<typeof setTimeout>;
+    // An open socket can silently stop delivering frames behind a proxy.
+    let lastFrame = performance.now();
+    const acceptFrame = (snap: import("@/types").SimulationSnapshot) => {
+      const state = useSimStore.getState();
+      if (closedByUser || state.activeSimId !== activeSimId || snap.simulation_id !== activeSimId) return;
+      const current = state.snapshot;
+      if (current && snap.sim_time < current.sim_time) return;
+      if (current && snap.sim_time === current.sim_time && snap.status === current.status) return;
+      setSnapshot(snap);
+    };
     let polling = false;
     const poll = async () => {
-      if (polling || closedByUser || ws?.readyState === WebSocket.OPEN) return;
+      if (polling || closedByUser) return;
+      if (ws?.readyState === WebSocket.OPEN && performance.now() - lastFrame < 2500) return;
+      const before = useSimStore.getState().snapshot;
+      if (before && ["STOPPED", "COMPLETED", "FAILED"].includes(before.status)) return;
       polling = true;
       try {
         const snap = await api.getSnapshot(activeSimId);
-        if (!closedByUser && !useSimStore.getState().wsConnected && snap.simulation_id === activeSimId) {
-          setSnapshot(snap);
-        }
+        // A socket frame or status change may have overtaken this request.
+        if (useSimStore.getState().snapshot === before) acceptFrame(snap);
       } catch {
-        // No snapshot is available until SUMO completes its first step.
+        // Retry until the first frame is available or the connection recovers.
       } finally {
         polling = false;
       }
-      if (!closedByUser && !useSimStore.getState().wsConnected) {
-        pollTimer = setTimeout(poll, 500);
-      }
     };
-    pollTimer = setTimeout(poll, 750);
+    const pollTimer = setInterval(poll, 500);
 
     const connect = () => {
       if (closedByUser) return;
@@ -70,7 +77,6 @@ export function useSimSocket() {
 
       ws.onopen = () => {
         if (closedByUser) return;
-        clearTimeout(pollTimer);
         setWsConnected(true);
       };
 
@@ -85,7 +91,8 @@ export function useSimSocket() {
             lastSeqRef.current = msg.sequence;
           }
           if (msg.type === "simulation_snapshot" && msg.data) {
-            setSnapshot(msg.data);
+            lastFrame = performance.now();
+            acceptFrame(msg.data);
           } else if (msg.type === "simulation_status" && msg.data) {
             if (msg.data.status === "FAILED") {
               useSimStore.getState().setLastError(msg.data.error || "Simulation failed");
@@ -107,8 +114,7 @@ export function useSimSocket() {
       ws.onclose = () => {
         setWsConnected(false);
         if (!closedByUser) {
-          clearTimeout(pollTimer);
-          pollTimer = setTimeout(poll, 200);
+          void poll();
           reconnectTimer = setTimeout(connect, 2000);
         }
       };
@@ -118,7 +124,7 @@ export function useSimSocket() {
 
     return () => {
       closedByUser = true;
-      clearTimeout(pollTimer);
+      clearInterval(pollTimer);
       if (reconnectTimer) clearTimeout(reconnectTimer);
       if (ws) ws.close();
       setWsConnected(false);

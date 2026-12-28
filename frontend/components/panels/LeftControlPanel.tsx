@@ -236,7 +236,7 @@ export function LeftControlPanel() {
         <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-uf-muted">
           <span>Simulation Control</span>
           <span className="font-mono text-[10px] text-uf-dim">
-            {activeSimId ? activeSimId.slice(-6) : "no session"}
+            {snapshot ? snapshot.status + " " + snapshot.sim_time + "s" : activeSimId?.slice(-6) ?? "no session"}
           </span>
         </div>
 
