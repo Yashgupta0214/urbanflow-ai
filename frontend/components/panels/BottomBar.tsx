@@ -9,7 +9,10 @@ export function BottomBar() {
   const lastError = useSimStore((s) => s.lastError);
   const setLastError = useSimStore((s) => s.setLastError);
   const m = snapshot?.metrics;
-  const isLive = snapshot?.data_source === "SUMO_TRACI_LIVE" && wsConnected;
+  const isSumoActive =
+    snapshot?.data_source === "SUMO_TRACI_LIVE" && snapshot?.status === "RUNNING";
+  const isLive = isSumoActive && wsConnected;
+  const isReconnecting = isSumoActive && !wsConnected;
 
   return (
     <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-20 flex flex-col items-center gap-1.5 lg:left-1/2 lg:right-auto lg:max-w-[calc(100%-96px)] lg:-translate-x-1/2">
@@ -74,9 +77,11 @@ export function BottomBar() {
 
         <span className="hidden items-center gap-1.5 font-mono text-[0.625rem] text-uf-muted md:flex">
           <span
-            className={`h-1.5 w-1.5 rounded-full ${isLive ? "bg-[#30D158]" : "bg-uf-dim"}`}
+            className={`h-1.5 w-1.5 rounded-full ${
+              isLive ? "bg-[#30D158]" : isReconnecting ? "bg-[#FFD60A]" : "bg-uf-dim"
+            }`}
           />
-          {isLive ? "SUMO LIVE" : "IDLE"}
+          {isLive || isReconnecting ? "SUMO LIVE" : "IDLE"}
         </span>
       </div>
     </div>
