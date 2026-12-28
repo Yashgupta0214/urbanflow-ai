@@ -6,16 +6,32 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install minimal system libs required by Eclipse SUMO & pyproj wheels on Linux
+# Install system shared libraries required by the Eclipse SUMO & pyproj Linux wheels
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libstdc++6 \
     libgomp1 \
+    libx11-6 \
+    libxext6 \
+    libxrender1 \
+    libxfixes3 \
+    libxcursor1 \
+    libxi6 \
+    libxrandr2 \
+    libxft2 \
+    libfontconfig1 \
+    libfreetype6 \
+    libgl1 \
+    libglu1-mesa \
+    libglib2.0-0 \
+    libsm6 \
+    libice6 \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Python dependencies
 COPY backend/requirements.txt /app/backend/requirements.txt
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r /app/backend/requirements.txt pyproj
+    pip install --no-cache-dir -r /app/backend/requirements.txt pyproj && \
+    /usr/local/lib/python3.12/site-packages/sumo/bin/sumo --version
 
 # Copy application code, SUMO network, trained ML model, scripts, and exported GeoJSON
 COPY backend/app /app/backend/app
