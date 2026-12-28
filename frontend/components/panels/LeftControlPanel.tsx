@@ -38,12 +38,14 @@ export function LeftControlPanel() {
   const layers = useSimStore((s) => s.layers);
   const speedMultiplier = useSimStore((s) => s.speedMultiplier);
   const setActiveSimId = useSimStore((s) => s.setActiveSimId);
+  const setSnapshot = useSimStore((s) => s.setSnapshot);
   const setSpeedMultiplier = useSimStore((s) => s.setSpeedMultiplier);
   const setSelected = useSimStore((s) => s.setSelected);
   const toggleLayer = useSimStore((s) => s.toggleLayer);
   const setLastError = useSimStore((s) => s.setLastError);
 
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [scenarioId, setScenarioId] = useState("compound_emergency");
   const [controlMode, setControlMode] = useState<"fixed" | "optimized">("optimized");
   const [busy, setBusy] = useState(false);
@@ -159,6 +161,8 @@ export function LeftControlPanel() {
     setBusy(true);
     try {
       await api.resetSimulation(activeSimId);
+      setSnapshot(null);
+      setSelected(null);
     } catch (e: any) {
       setLastError(e.message);
     } finally {
@@ -171,6 +175,9 @@ export function LeftControlPanel() {
     setBusy(true);
     try {
       await api.stopSimulation(activeSimId);
+      setActiveSimId(null);
+      setSnapshot(null);
+      setSelected(null);
     } catch (e: any) {
       setLastError(e.message);
     } finally {
@@ -248,21 +255,8 @@ export function LeftControlPanel() {
     }
   };
 
-  if (collapsed) {
-    return (
-      <button
-        onClick={() => setCollapsed(false)}
-        className="maps-glass absolute left-3 top-3 z-20 flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-medium text-uf-text transition-colors hover:bg-white/10"
-        title="Expand Simulation Controls"
-      >
-        <SlidersHorizontal className="h-3.5 w-3.5 text-[#6EE7B7]" />
-        <span>Controls</span>
-      </button>
-    );
-  }
-
-  return (
-    <aside className="maps-glass-strong no-scrollbar absolute left-3 top-3 z-20 flex max-h-[calc(100%-24px)] w-[18.5rem] flex-col gap-2.5 overflow-y-auto rounded-lg p-3.5">
+  const panelBody = (
+    <>
       {/* Simulation Controls */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
@@ -284,7 +278,7 @@ export function LeftControlPanel() {
             )}
             <button
               onClick={() => setCollapsed(true)}
-              className="flex h-6 w-6 items-center justify-center rounded-md text-uf-dim transition-colors hover:bg-uf-secondary hover:text-uf-text"
+              className="hidden h-6 w-6 items-center justify-center rounded-md text-uf-dim transition-colors hover:bg-uf-secondary hover:text-uf-text lg:flex"
               title="Collapse sidebar"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
@@ -524,6 +518,70 @@ export function LeftControlPanel() {
           })}
         </div>
       </div>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* Desktop sidebar (lg+) */}
+      {collapsed ? (
+        <button
+          onClick={() => setCollapsed(false)}
+          className="maps-glass absolute left-3 top-3 z-20 hidden items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-medium text-uf-text transition-colors hover:bg-white/10 lg:flex"
+          title="Expand Simulation Controls"
+        >
+          <SlidersHorizontal className="h-3.5 w-3.5 text-[#6EE7B7]" />
+          <span>Controls</span>
+        </button>
+      ) : (
+        <aside className="maps-glass-strong no-scrollbar absolute left-3 top-3 z-20 hidden max-h-[calc(100%-24px)] w-[18.5rem] flex-col gap-2.5 overflow-y-auto rounded-lg p-3.5 lg:flex">
+          {panelBody}
+        </aside>
+      )}
+
+      {/* Mobile & tablet trigger button (< lg) */}
+      <button
+        onClick={() => setMobileOpen(true)}
+        className="maps-glass absolute left-3 top-3 z-20 flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-medium text-uf-text transition-colors hover:bg-white/10 lg:hidden"
+        title="Open Simulation Controls"
+      >
+        <span
+          className={`h-1.5 w-1.5 rounded-full ${
+            isRunning ? "bg-[#30D158]" : isPaused ? "bg-[#FFD60A]" : "bg-uf-dim"
+          }`}
+        />
+        <SlidersHorizontal className="h-3.5 w-3.5 text-[#6EE7B7]" />
+        <span>Controls</span>
+      </button>
+
+      {/* Mobile & tablet bottom sheet (opens up to 3/4 of screen height) */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="absolute inset-0 bg-black/50 backdrop-blur-[2px]"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="mobile-sheet maps-glass-strong absolute bottom-0 left-0 right-0 flex max-h-[75vh] flex-col rounded-t-lg border-t border-uf-border">
+            <div className="flex shrink-0 flex-col items-center border-b border-uf-border/60 px-4 pb-2.5 pt-2">
+              <div className="mb-2 h-1 w-9 rounded-full bg-uf-dim/40" />
+              <div className="flex w-full items-center justify-between">
+                <span className="text-xs font-semibold tracking-[0.02em] text-uf-text">
+                  Simulation Controls
+                </span>
+                <button
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-md px-2 py-0.5 text-[11px] font-medium text-uf-muted hover:bg-uf-secondary hover:text-uf-text"
+                >
+                  Done
+                </button>
+              </div>
+            </div>
+            <div className="no-scrollbar flex flex-col gap-2.5 overflow-y-auto p-4 pb-6">
+              {panelBody}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

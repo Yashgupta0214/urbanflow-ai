@@ -230,6 +230,27 @@ html.light input[type="range"].maps-slider {
   bottom: 16px !important;
   right: 12px !important;
 }
+@media (max-width: 1023px) {
+  .maplibregl-ctrl-bottom-right {
+    bottom: 64px !important;
+    right: 10px !important;
+  }
+}
+
+/* Smooth mobile bottom-sheet entrance */
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0.92;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.mobile-sheet {
+  animation: sheetSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 .maplibregl-ctrl-group {
   background: var(--uf-glass) !important;
   backdrop-filter: blur(18px) saturate(150%) !important;

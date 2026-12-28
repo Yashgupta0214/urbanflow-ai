@@ -81,82 +81,166 @@ export function RightDetailPanel() {
     }
 
     return (
-      <aside className="maps-glass-strong no-scrollbar absolute right-3 top-3 z-20 flex max-h-[calc(100%-76px)] w-[19rem] flex-col gap-2.5 overflow-y-auto rounded-lg p-3.5">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-uf-text">
-            <Activity className="h-3.5 w-3.5 text-[#30D158]" />
-            Live Feed
-          </div>
-          <button
-            onClick={() => setFeedOpen(false)}
-            className="rounded-md p-0.5 text-uf-dim hover:bg-white/10 hover:text-white"
-            title="Collapse feed"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
-        </div>
-
-        <div className="rounded-md bg-white/[0.04] px-2.5 py-2 text-[11px] leading-snug text-uf-muted">
-          Click any road, signal, incident, or ambulance on the map to inspect live telemetry.
-        </div>
-
-        {activeMissions.length > 0 && (
-          <div>
-            <div className="mb-1.5 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#6EE7B7]">
-              <Siren className="h-3 w-3" /> Active Emergency ({activeMissions.length})
+      <>
+        {/* Desktop right feed panel (lg+) */}
+        <aside className="maps-glass-strong no-scrollbar absolute right-3 top-3 z-20 hidden max-h-[calc(100%-76px)] w-[19rem] flex-col gap-2.5 overflow-y-auto rounded-lg p-3.5 lg:flex">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-uf-text">
+              <Activity className="h-3.5 w-3.5 text-[#30D158]" />
+              Live Feed
             </div>
-            {activeMissions.map((m) => (
-              <button
-                key={m.id}
-                onClick={() => setSelected({ kind: "emergency", id: m.id })}
-                className="mb-1.5 w-full rounded-md border border-[#34D399]/30 bg-[#34D399]/12 p-2.5 text-left text-[11px] transition-colors hover:bg-[#34D399]/20"
-              >
-                <div className="flex items-center justify-between font-medium text-white">
-                  <span className="capitalize">{m.vehicle_type.replace("_", " ")}</span>
-                  <span className="font-mono text-[10px] text-[#6EE7B7]">{m.status}</span>
-                </div>
-                <div className="mt-0.5 truncate text-[10px] text-uf-muted">
-                  {m.origin_edge} → {m.destination_edge}
-                </div>
-              </button>
-            ))}
+            <button
+              onClick={() => setFeedOpen(false)}
+              className="rounded-md p-0.5 text-uf-dim hover:bg-white/10 hover:text-white"
+              title="Collapse feed"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
           </div>
-        )}
 
-        <div>
-          <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-uf-dim">
-            Signal Decisions
+          <div className="rounded-md bg-white/[0.04] px-2.5 py-2 text-[11px] leading-snug text-uf-muted">
+            Click any road, signal, incident, or ambulance on the map to inspect live telemetry.
           </div>
-          {decisions.length === 0 ? (
-            <div className="rounded-md bg-white/[0.03] p-2.5 text-[11px] text-uf-dim">
-              {snapshot?.control_mode === "fixed"
-                ? "Running fixed-time SUMO signal program."
-                : "Start simulation in AI mode to see live decisions."}
-            </div>
-          ) : (
-            <div className="space-y-1.5">
-              {decisions.slice(0, 6).map((d, i) => (
-                <div
-                  key={`${d.tls_id}-${d.sim_time}-${i}`}
-                  className={`rounded-md border p-2.5 text-[10px] ${
-                    d.emergency_priority
-                      ? "border-[#34D399]/35 bg-[#34D399]/12"
-                      : "border-white/[0.07] bg-white/[0.04]"
-                  }`}
+
+          {activeMissions.length > 0 && (
+            <div>
+              <div className="mb-1.5 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#6EE7B7]">
+                <Siren className="h-3 w-3" /> Active Emergency ({activeMissions.length})
+              </div>
+              {activeMissions.map((m) => (
+                <button
+                  key={m.id}
+                  onClick={() => setSelected({ kind: "emergency", id: m.id })}
+                  className="mb-1.5 w-full rounded-md border border-[#34D399]/30 bg-[#34D399]/12 p-2.5 text-left text-[11px] transition-colors hover:bg-[#34D399]/20"
                 >
-                  <div className="flex items-center justify-between gap-2 font-medium text-white">
-                    <span className="truncate">{friendlyTlsName(d.tls_id)}</span>
-                    <span className="shrink-0 font-mono text-[10px] text-uf-dim">{d.sim_time}s</span>
+                  <div className="flex items-center justify-between font-medium text-white">
+                    <span className="capitalize">{m.vehicle_type.replace("_", " ")}</span>
+                    <span className="font-mono text-[10px] text-[#6EE7B7]">{m.status}</span>
                   </div>
-                  <div className="mt-0.5 leading-snug text-uf-muted">
-                    {friendlyDecisionText(d.decision_reason)}
+                  <div className="mt-0.5 truncate text-[10px] text-uf-muted">
+                    {m.origin_edge} → {m.destination_edge}
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           )}
+
+          <div>
+            <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-uf-dim">
+              Signal Decisions
+            </div>
+            {decisions.length === 0 ? (
+              <div className="rounded-md bg-white/[0.03] p-2.5 text-[11px] text-uf-dim">
+                {snapshot?.control_mode === "fixed"
+                  ? "Running fixed-time SUMO signal program."
+                  : "Start simulation in AI mode to see live decisions."}
+              </div>
+            ) : (
+              <div className="space-y-1.5">
+                {decisions.slice(0, 6).map((d, i) => (
+                  <div
+                    key={`${d.tls_id}-${d.sim_time}-${i}`}
+                    className={`rounded-md border p-2.5 text-[10px] ${
+                      d.emergency_priority
+                        ? "border-[#34D399]/35 bg-[#34D399]/12"
+                        : "border-white/[0.07] bg-white/[0.04]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 font-medium text-white">
+                      <span className="truncate">{friendlyTlsName(d.tls_id)}</span>
+                      <span className="shrink-0 font-mono text-[10px] text-uf-dim">
+                        {d.sim_time}s
+                      </span>
+                    </div>
+                    <div className="mt-0.5 leading-snug text-uf-muted">
+                      {friendlyDecisionText(d.decision_reason)}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </aside>
+
+        {/* Mobile & tablet bottom sheet for Live Feed (< lg, max 3/4 screen) */}
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="absolute inset-0 bg-black/50 backdrop-blur-[2px]"
+            onClick={() => setFeedOpen(false)}
+          />
+          <div className="mobile-sheet maps-glass-strong absolute bottom-0 left-0 right-0 flex max-h-[75vh] flex-col rounded-t-lg border-t border-uf-border">
+            <div className="flex shrink-0 flex-col items-center border-b border-uf-border/60 px-4 pb-2.5 pt-2">
+              <div className="mb-2 h-1 w-9 rounded-full bg-uf-dim/40" />
+              <div className="flex w-full items-center justify-between">
+                <span className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.02em] text-uf-text">
+                  <Activity className="h-3.5 w-3.5 text-[#30D158]" />
+                  Live Feed
+                </span>
+                <button
+                  onClick={() => setFeedOpen(false)}
+                  className="rounded-md px-2 py-0.5 text-[11px] font-medium text-uf-muted hover:bg-uf-secondary hover:text-uf-text"
+                >
+                  Done
+                </button>
+              </div>
+            </div>
+            <div className="no-scrollbar space-y-2.5 overflow-y-auto p-4 pb-6">
+              {activeMissions.length > 0 && (
+                <div>
+                  <div className="mb-1.5 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#6EE7B7]">
+                    <Siren className="h-3 w-3" /> Active Emergency ({activeMissions.length})
+                  </div>
+                  {activeMissions.map((m) => (
+                    <button
+                      key={m.id}
+                      onClick={() => setSelected({ kind: "emergency", id: m.id })}
+                      className="mb-1.5 w-full rounded-md border border-[#34D399]/30 bg-[#34D399]/12 p-2.5 text-left text-[11px]"
+                    >
+                      <div className="flex items-center justify-between font-medium text-white">
+                        <span className="capitalize">{m.vehicle_type.replace("_", " ")}</span>
+                        <span className="font-mono text-[10px] text-[#6EE7B7]">{m.status}</span>
+                      </div>
+                      <div className="mt-0.5 truncate text-[10px] text-uf-muted">
+                        {m.origin_edge} → {m.destination_edge}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+              {decisions.length === 0 ? (
+                <div className="rounded-md bg-white/[0.03] p-3 text-xs text-uf-dim">
+                  {snapshot?.control_mode === "fixed"
+                    ? "Running fixed-time SUMO signal program."
+                    : "Start simulation in AI mode to see live decisions."}
+                </div>
+              ) : (
+                <div className="space-y-1.5">
+                  {decisions.slice(0, 8).map((d, i) => (
+                    <div
+                      key={`${d.tls_id}-${d.sim_time}-${i}`}
+                      className={`rounded-md border p-2.5 text-[11px] ${
+                        d.emergency_priority
+                          ? "border-[#34D399]/35 bg-[#34D399]/12"
+                          : "border-white/[0.07] bg-white/[0.04]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 font-medium text-white">
+                        <span className="truncate">{friendlyTlsName(d.tls_id)}</span>
+                        <span className="shrink-0 font-mono text-[10px] text-uf-dim">
+                          {d.sim_time}s
+                        </span>
+                      </div>
+                      <div className="mt-0.5 leading-snug text-uf-muted">
+                        {friendlyDecisionText(d.decision_reason)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
         </div>
-      </aside>
+      </>
     );
   }
 
@@ -369,17 +453,47 @@ export function RightDetailPanel() {
   }
 
   return (
-    <aside className="maps-glass-strong no-scrollbar absolute right-3 top-3 z-20 flex max-h-[calc(100%-76px)] w-[19.5rem] flex-col overflow-y-auto rounded-lg p-4">
-      <div className="mb-3 flex items-center justify-between border-b border-white/[0.06] pb-2.5">
-        <span className="truncate text-xs font-semibold tracking-[0.02em] text-white">{title}</span>
-        <button
+    <>
+      {/* Desktop right detail sheet (lg+) */}
+      <aside className="maps-glass-strong no-scrollbar absolute right-3 top-3 z-20 hidden max-h-[calc(100%-76px)] w-[19.5rem] flex-col overflow-y-auto rounded-lg p-4 lg:flex">
+        <div className="mb-3 flex items-center justify-between border-b border-white/[0.06] pb-2.5">
+          <span className="truncate text-xs font-semibold tracking-[0.02em] text-white">
+            {title}
+          </span>
+          <button
+            onClick={() => setSelected(null)}
+            className="rounded-md p-0.5 text-uf-dim transition-colors hover:bg-white/10 hover:text-white"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+        {content}
+      </aside>
+
+      {/* Mobile & tablet bottom sheet for selected map item (< lg, max 3/4 screen) */}
+      <div className="fixed inset-0 z-50 lg:hidden">
+        <div
+          className="absolute inset-0 bg-black/50 backdrop-blur-[2px]"
           onClick={() => setSelected(null)}
-          className="rounded-md p-0.5 text-uf-dim transition-colors hover:bg-white/10 hover:text-white"
-        >
-          <X className="h-3.5 w-3.5" />
-        </button>
+        />
+        <div className="mobile-sheet maps-glass-strong absolute bottom-0 left-0 right-0 flex max-h-[75vh] flex-col rounded-t-lg border-t border-uf-border">
+          <div className="flex shrink-0 flex-col items-center border-b border-uf-border/60 px-4 pb-2.5 pt-2">
+            <div className="mb-2 h-1 w-9 rounded-full bg-uf-dim/40" />
+            <div className="flex w-full items-center justify-between">
+              <span className="truncate text-xs font-semibold tracking-[0.02em] text-uf-text">
+                {title}
+              </span>
+              <button
+                onClick={() => setSelected(null)}
+                className="rounded-md p-1 text-uf-dim hover:bg-uf-secondary hover:text-uf-text"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+          <div className="no-scrollbar overflow-y-auto p-4 pb-6">{content}</div>
+        </div>
       </div>
-      {content}
-    </aside>
+    </>
   );
 }

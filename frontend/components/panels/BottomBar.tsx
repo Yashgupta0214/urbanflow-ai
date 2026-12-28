@@ -12,19 +12,19 @@ export function BottomBar() {
   const isLive = snapshot?.data_source === "SUMO_TRACI_LIVE" && wsConnected;
 
   return (
-    <div className="pointer-events-none absolute bottom-3 left-1/2 z-20 flex max-w-[calc(100%-96px)] -translate-x-1/2 flex-col items-center gap-1.5">
+    <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-20 flex flex-col items-center gap-1.5 lg:left-1/2 lg:right-auto lg:max-w-[calc(100%-96px)] lg:-translate-x-1/2">
       {lastError && (
         <button
           onClick={() => setLastError(null)}
-          className="pointer-events-auto maps-glass max-w-md truncate rounded-md border-[#FF453A]/40 px-3 py-1 text-[0.6875rem] text-[#FF6961]"
+          className="pointer-events-auto maps-glass max-w-full truncate rounded-md border-[#FF453A]/40 px-3 py-1 text-[0.6875rem] text-[#FF6961] lg:max-w-md"
           title={lastError}
         >
           {lastError}
         </button>
       )}
 
-      {/* Minimal Apple/Google Maps style floating telemetry pill */}
-      <div className="pointer-events-auto maps-glass no-scrollbar flex items-center gap-3.5 overflow-x-auto whitespace-nowrap rounded-lg px-4 py-1.5 text-[0.6875rem]">
+      {/* Minimal floating telemetry bar (full-width clean strip on mobile, centered pill on desktop) */}
+      <div className="pointer-events-auto maps-glass no-scrollbar flex w-full items-center justify-between gap-3 overflow-x-auto whitespace-nowrap rounded-lg px-3.5 py-2 text-[0.6875rem] lg:w-auto lg:justify-center lg:gap-3.5 lg:px-4 lg:py-1.5">
         <div className="flex items-center gap-1.5">
           <Clock className="h-3 w-3 text-uf-dim" />
           <span className="font-mono font-semibold text-white">
