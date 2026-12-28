@@ -1,0 +1,20 @@
+{
+  "scenario_id": "road_closure",
+  "name": "Road Closure",
+  "description": "Complete closure of a central corridor forcing network-aware diversion and spillover protection.",
+  "random_seed": 42,
+  "duration": 900,
+  "vehicle_demand": 140,
+  "control_mode": "optimized",
+  "incidents": [
+    {
+      "edge_id": "1188211529",
+      "incident_type": "FULL_ROAD_CLOSURE",
+      "severity": "CRITICAL",
+      "start_time": 20,
+      "duration": 420,
+      "description": "Emergency utility repair requiring full closure of central east arterial."
+    }
+  ],
+  "emergency_dispatches": []
+}

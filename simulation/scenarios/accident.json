@@ -1,0 +1,20 @@
+{
+  "scenario_id": "accident",
+  "name": "Arterial Accident",
+  "description": "An accident on a central arterial road restricts traffic flow and triggers adaptive rerouting.",
+  "random_seed": 42,
+  "duration": 900,
+  "vehicle_demand": 140,
+  "control_mode": "optimized",
+  "incidents": [
+    {
+      "edge_id": "1188211529",
+      "incident_type": "ACCIDENT",
+      "severity": "HIGH",
+      "start_time": 30,
+      "duration": 360,
+      "description": "Multi-vehicle collision blocking outer lane on central west arterial."
+    }
+  ],
+  "emergency_dispatches": []
+}

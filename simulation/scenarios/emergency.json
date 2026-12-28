@@ -1,0 +1,18 @@
+{
+  "scenario_id": "emergency",
+  "name": "Emergency Response",
+  "description": "Rush-hour traffic with an active ambulance dispatch and coordinated green corridor preemption.",
+  "random_seed": 42,
+  "duration": 900,
+  "vehicle_demand": 150,
+  "control_mode": "optimized",
+  "incidents": [],
+  "emergency_dispatches": [
+    {
+      "vehicle_type": "ambulance",
+      "origin_edge": "215479372-AddedOffRampEdge",
+      "destination_edge": "437909971",
+      "dispatch_time": 45
+    }
+  ]
+}

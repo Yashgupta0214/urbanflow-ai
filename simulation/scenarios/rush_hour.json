@@ -1,0 +1,11 @@
+{
+  "scenario_id": "rush_hour",
+  "name": "Rush Hour",
+  "description": "High vehicle demand causing growing queues and congestion across central arterial intersections.",
+  "random_seed": 42,
+  "duration": 900,
+  "vehicle_demand": 180,
+  "control_mode": "optimized",
+  "incidents": [],
+  "emergency_dispatches": []
+}

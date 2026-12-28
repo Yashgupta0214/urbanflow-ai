@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-28T17:30:48.923668+05:30 by Eclipse SUMO netconvert 1.29.0
+-->
+
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="C:\Users\Anand Kumar\Desktop\thakur_hackathon\simulation\network\city.nod.xml"/>
+        <edge-files value="C:\Users\Anand Kumar\Desktop\thakur_hackathon\simulation\network\city.edg.xml"/>
+        <connection-files value="C:\Users\Anand Kumar\Desktop\thakur_hackathon\simulation\network\city.con.xml"/>
+        <tllogic-files value="C:\Users\Anand Kumar\Desktop\thakur_hackathon\simulation\network\city.tll.xml"/>
+    </input>
+
+    <output>
+        <output-file value="C:\Users\Anand Kumar\Desktop\thakur_hackathon\simulation\network\city.net.xml"/>
+    </output>
+
+    <processing>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.lanewidth value="3.5"/>
+    </building_defaults>
+
+    <tls_building>
+        <tls.guess value="true"/>
+        <tls.green.time value="28"/>
+        <tls.yellow.time value="3"/>
+        <tls.allred.time value="1"/>
+        <tls.default-type value="static"/>
+    </tls_building>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.corner-detail value="5"/>
+    </junctions>
+
+</netconvertConfiguration>

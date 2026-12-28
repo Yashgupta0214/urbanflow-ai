@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-28T17:30:48.917081+05:30 by Eclipse SUMO netconvert 1.29.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="C:\Users\Anand Kumar\Desktop\thakur_hackathon\simulation\network\city.nod.xml"/>
+        <edge-files value="C:\Users\Anand Kumar\Desktop\thakur_hackathon\simulation\network\city.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="C:\Users\Anand Kumar\Desktop\thakur_hackathon\simulation\network\city.net.xml"/>
+        <plain-output-prefix value="C:\Users\Anand Kumar\Desktop\thakur_hackathon\simulation\network\city"/>
+    </output>
+
+    <processing>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.lanewidth value="3.5"/>
+    </building_defaults>
+
+    <tls_building>
+        <tls.guess value="true"/>
+        <tls.green.time value="28"/>
+        <tls.yellow.time value="3"/>
+        <tls.allred.time value="1"/>
+        <tls.default-type value="static"/>
+    </tls_building>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.corner-detail value="5"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<edges version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="A0A1" from="A0" to="A1" priority="2" numLanes="2" speed="11.11" shape="-10.00,-40.00 -15.50,107.50 35.00,255.00" width="3.50"/>
+    <edge id="A0B0" from="A0" to="B0" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="A1A0" from="A1" to="A0" priority="2" numLanes="2" speed="11.11" shape="35.00,255.00 -15.50,107.50 -10.00,-40.00" width="3.50"/>
+    <edge id="A1A2" from="A1" to="A2" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="A1B1" from="A1" to="B1" priority="3" numLanes="2" speed="13.89" shape="35.00,255.00 160.00,267.00 285.00,235.00" width="3.50"/>
+    <edge id="A2A1" from="A2" to="A1" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="A2B2" from="A2" to="B2" priority="2" numLanes="2" speed="11.11" shape="-25.00,515.00 105.00,558.00 235.00,545.00" width="3.50"/>
+    <edge id="B0A0" from="B0" to="A0" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="B0B1" from="B0" to="B1" priority="3" numLanes="2" speed="13.89" shape="260.00,-10.00 294.50,112.50 285.00,235.00" width="3.50"/>
+    <edge id="B0C0" from="B0" to="C0" priority="2" numLanes="2" speed="11.11" shape="260.00,-10.00 410.00,-13.50 560.00,35.00" width="3.50"/>
+    <edge id="B1A1" from="B1" to="A1" priority="3" numLanes="2" speed="13.89" shape="285.00,235.00 160.00,267.00 35.00,255.00" width="3.50"/>
+    <edge id="B1B0" from="B1" to="B0" priority="3" numLanes="2" speed="13.89" shape="285.00,235.00 294.50,112.50 260.00,-10.00" width="3.50"/>
+    <edge id="B1B2" from="B1" to="B2" priority="2" numLanes="1" speed="10.00" shape="285.00,235.00 238.00,390.00 235.00,545.00" width="3.50"/>
+    <edge id="B1C1" from="B1" to="C1" priority="3" numLanes="2" speed="13.89" shape="285.00,235.00 410.00,236.00 535.00,285.00" width="3.50"/>
+    <edge id="B2A2" from="B2" to="A2" priority="2" numLanes="2" speed="11.11" shape="235.00,545.00 105.00,558.00 -25.00,515.00" width="3.50"/>
+    <edge id="B2B1" from="B2" to="B1" priority="3" numLanes="2" speed="13.89" shape="235.00,545.00 238.00,390.00 285.00,235.00" width="3.50"/>
+    <edge id="B2C2" from="B2" to="C2" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="C0B0" from="C0" to="B0" priority="2" numLanes="2" speed="11.11" shape="560.00,35.00 410.00,-13.50 260.00,-10.00" width="3.50"/>
+    <edge id="C0C1" from="C0" to="C1" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="C1B1" from="C1" to="B1" priority="3" numLanes="2" speed="13.89" shape="535.00,285.00 410.00,236.00 285.00,235.00" width="3.50"/>
+    <edge id="C1C0" from="C1" to="C0" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="C1C2" from="C1" to="C2" priority="2" numLanes="2" speed="11.11" shape="535.00,285.00 546.00,390.00 505.00,495.00" width="3.50"/>
+    <edge id="C2B2" from="C2" to="B2" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="C2C1" from="C2" to="C1" priority="2" numLanes="2" speed="11.11" shape="505.00,495.00 546.00,390.00 535.00,285.00" width="3.50"/>
+    <edge id="east_in_0" from="E0" to="C0" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="east_in_1" from="E1" to="C1" priority="3" numLanes="2" speed="13.89" width="3.50"/>
+    <edge id="east_in_2" from="E2" to="C2" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="east_out_0" from="C0" to="E0" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="east_out_1" from="C1" to="E1" priority="3" numLanes="2" speed="13.89" width="3.50"/>
+    <edge id="east_out_2" from="C2" to="E2" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="north_in_A" from="NA" to="A2" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="north_in_B" from="NB" to="B2" priority="3" numLanes="2" speed="13.89" width="3.50"/>
+    <edge id="north_in_C" from="NC" to="C2" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="north_out_A" from="A2" to="NA" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="north_out_B" from="B2" to="NB" priority="3" numLanes="2" speed="13.89" width="3.50"/>
+    <edge id="north_out_C" from="C2" to="NC" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="south_in_A" from="SA" to="A0" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="south_in_B" from="SB" to="B0" priority="3" numLanes="2" speed="13.89" width="3.50"/>
+    <edge id="south_in_C" from="SC" to="C0" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="south_out_A" from="A0" to="SA" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="south_out_B" from="B0" to="SB" priority="3" numLanes="2" speed="13.89" width="3.50"/>
+    <edge id="south_out_C" from="C0" to="SC" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="west_in_0" from="W0" to="A0" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="west_in_1" from="W1" to="A1" priority="3" numLanes="2" speed="13.89" width="3.50"/>
+    <edge id="west_in_2" from="W2" to="A2" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="west_out_0" from="A0" to="W0" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+    <edge id="west_out_1" from="A1" to="W1" priority="3" numLanes="2" speed="13.89" width="3.50"/>
+    <edge id="west_out_2" from="A2" to="W2" priority="2" numLanes="2" speed="11.11" width="3.50"/>
+</edges>

@@ -1,0 +1,27 @@
+{
+  "scenario_id": "compound_emergency",
+  "name": "Compound Emergency (Demo)",
+  "description": "Flagship demo: rush-hour demand, central arterial blockage, adaptive multi-intersection optimization, ambulance dispatch, green corridor, and spillover protection.",
+  "random_seed": 42,
+  "duration": 900,
+  "vehicle_demand": 160,
+  "control_mode": "optimized",
+  "incidents": [
+    {
+      "edge_id": "1188211529",
+      "incident_type": "FULL_ROAD_CLOSURE",
+      "severity": "CRITICAL",
+      "start_time": 25,
+      "duration": 480,
+      "description": "Major arterial blockage forcing ambulance and background traffic rerouting."
+    }
+  ],
+  "emergency_dispatches": [
+    {
+      "vehicle_type": "ambulance",
+      "origin_edge": "215479372-AddedOffRampEdge",
+      "destination_edge": "437909971",
+      "dispatch_time": 50
+    }
+  ]
+}

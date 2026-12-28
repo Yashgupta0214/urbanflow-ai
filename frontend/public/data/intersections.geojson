@@ -1,0 +1,3539 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "cluster_1180784806_13723058979",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8682287,
+          19.2081358
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_1180784806_13723058979",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 492.54,
+        "y": 845.46
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_1180784838_3792771191",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8697345,
+          19.2081353
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_1180784838_3792771191",
+        "tls_id": "cluster_1180784838_3792771191",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 650.92,
+        "y": 843.47
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_12447104106_12447104108",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8677203,
+          19.2073755
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_12447104106_12447104108",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 438.04,
+        "y": 761.94
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_1180784723_12447085687",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8696993,
+          19.2071143
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_1180784723_12447085687",
+        "tls_id": "cluster_1180784723_12447085687",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 645.83,
+        "y": 730.48
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "7374238065",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8723451,
+          19.2093846
+        ]
+      },
+      "properties": {
+        "junction_id": "7374238065",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 927.18,
+        "y": 978.42
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1180784727",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8728912,
+          19.2092211
+        ]
+      },
+      "properties": {
+        "junction_id": "1180784727",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 984.4,
+        "y": 959.62
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "7374238056",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.871788,
+          19.2100035
+        ]
+      },
+      "properties": {
+        "junction_id": "7374238056",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 869.42,
+        "y": 1047.65
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_12296544495_4461978700",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8717401,
+          19.2103022
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_12296544495_4461978700",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 864.79,
+        "y": 1080.79
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1180802053",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.872021,
+          19.2109369
+        ]
+      },
+      "properties": {
+        "junction_id": "1180802053",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 895.19,
+        "y": 1150.69
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11066413580",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8725326,
+          19.2112311
+        ]
+      },
+      "properties": {
+        "junction_id": "11066413580",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 949.4,
+        "y": 1182.6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1180801982",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8729924,
+          19.2113181
+        ]
+      },
+      "properties": {
+        "junction_id": "1180801982",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 997.88,
+        "y": 1191.65
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "4357075053",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8720955,
+          19.2085362
+        ]
+      },
+      "properties": {
+        "junction_id": "4357075053",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 899.78,
+        "y": 884.81
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_10079336605_1180784759",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8728155,
+          19.2083423
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_10079336605_1180784759",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 975.24,
+        "y": 862.42
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_1180784850_9941722388",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8711525,
+          19.2091471
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_1180784850_9941722388",
+        "tls_id": "cluster_1180784850_9941722388",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 801.43,
+        "y": 953.66
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_1180784797_12296544496",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8708765,
+          19.2103295
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_1180784797_12296544496",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 774.0,
+        "y": 1084.92
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14173187308",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.871018,
+          19.2109848
+        ]
+      },
+      "properties": {
+        "junction_id": "14173187308",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 789.77,
+        "y": 1157.28
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_11033707979_1648175908",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8696622,
+          19.2064695
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_11033707979_1648175908",
+        "tls_id": "cluster_11033707979_1648175908",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 641.06,
+        "y": 659.14
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_13723058980_9717246521",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8671153,
+          19.206619
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_13723058980_9717246521",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 373.38,
+        "y": 678.97
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_10035871550_10945622992_12412134418_12412267473",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8762979,
+          19.207575
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_10035871550_10945622992_12412134418_12412267473",
+        "tls_id": "cluster_10035871550_10945622992_12412134418_12412267473",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 1340.47,
+        "y": 773.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1180806520",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8762494,
+          19.2067681
+        ]
+      },
+      "properties": {
+        "junction_id": "1180806520",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1334.28,
+        "y": 683.73
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11056606431",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8762607,
+          19.2077537
+        ]
+      },
+      "properties": {
+        "junction_id": "11056606431",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1336.8,
+        "y": 792.83
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11056606428",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8762628,
+          19.2083949
+        ]
+      },
+      "properties": {
+        "junction_id": "11056606428",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1337.89,
+        "y": 863.82
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_1180812200_12333963862",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8744271,
+          19.2094733
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_1180812200_12333963862",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1146.27,
+        "y": 985.56
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "9941722389",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8710118,
+          19.2088001
+        ]
+      },
+      "properties": {
+        "junction_id": "9941722389",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 786.16,
+        "y": 915.42
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172964134",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8711341,
+          19.2086553
+        ]
+      },
+      "properties": {
+        "junction_id": "14172964134",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 798.83,
+        "y": 899.23
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_14172964142_14172964144",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8714227,
+          19.20829
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_14172964142_14172964144",
+        "tls_id": "cluster_14172964142_14172964144",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 828.69,
+        "y": 858.42
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172964157",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8717132,
+          19.2079645
+        ]
+      },
+      "properties": {
+        "junction_id": "14172964157",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 858.8,
+        "y": 822.01
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_14172964155_4357075054",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8719668,
+          19.2077606
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_14172964155_4357075054",
+        "tls_id": "cluster_14172964155_4357075054",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 885.19,
+        "y": 799.11
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172964139",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8707435,
+          19.2084026
+        ]
+      },
+      "properties": {
+        "junction_id": "14172964139",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 757.4,
+        "y": 871.76
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_14172964143_9941722380",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8711202,
+          19.2080848
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_14172964143_9941722380",
+        "tls_id": "cluster_14172964143_9941722380",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 796.59,
+        "y": 836.09
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172964129",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8705511,
+          19.2088047
+        ]
+      },
+      "properties": {
+        "junction_id": "14172964129",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 737.71,
+        "y": 916.53
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172964153",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8715631,
+          19.207457
+        ]
+      },
+      "properties": {
+        "junction_id": "14172964153",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 842.32,
+        "y": 766.02
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172964145",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8713055,
+          19.2076786
+        ]
+      },
+      "properties": {
+        "junction_id": "14172964145",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 815.53,
+        "y": 790.88
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10216477516",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8706535,
+          19.2111184
+        ]
+      },
+      "properties": {
+        "junction_id": "10216477516",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 751.62,
+        "y": 1172.54
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "8653932465",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8708907,
+          19.2112603
+        ]
+      },
+      "properties": {
+        "junction_id": "8653932465",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 776.75,
+        "y": 1187.95
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10216520722",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8699593,
+          19.2103693
+        ]
+      },
+      "properties": {
+        "junction_id": "10216520722",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 677.59,
+        "y": 1090.5
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "8653932466",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8701423,
+          19.2106953
+        ]
+      },
+      "properties": {
+        "junction_id": "8653932466",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 697.28,
+        "y": 1126.36
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10538621805",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8749137,
+          19.2112414
+        ]
+      },
+      "properties": {
+        "junction_id": "10538621805",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1199.84,
+        "y": 1180.69
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11070531002",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8749317,
+          19.2110674
+        ]
+      },
+      "properties": {
+        "junction_id": "11070531002",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1201.5,
+        "y": 1161.4
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10538621789",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8753069,
+          19.2115453
+        ]
+      },
+      "properties": {
+        "junction_id": "10538621789",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1241.61,
+        "y": 1213.82
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10538633011",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8749467,
+          19.2109605
+        ]
+      },
+      "properties": {
+        "junction_id": "10538633011",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1202.93,
+        "y": 1149.54
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10538621792",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8755391,
+          19.2114785
+        ]
+      },
+      "properties": {
+        "junction_id": "10538621792",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1265.94,
+        "y": 1206.13
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10538621794",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8757378,
+          19.2112382
+        ]
+      },
+      "properties": {
+        "junction_id": "10538621794",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1286.51,
+        "y": 1179.27
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11047966674",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8758896,
+          19.2110058
+        ]
+      },
+      "properties": {
+        "junction_id": "11047966674",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1302.16,
+        "y": 1153.35
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10538633016",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8758833,
+          19.2109105
+        ]
+      },
+      "properties": {
+        "junction_id": "10538633016",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1301.37,
+        "y": 1142.81
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10538621799",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8755427,
+          19.2105778
+        ]
+      },
+      "properties": {
+        "junction_id": "10538621799",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1265.1,
+        "y": 1106.41
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11047993912",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8754307,
+          19.2105923
+        ]
+      },
+      "properties": {
+        "junction_id": "11047993912",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1253.34,
+        "y": 1108.16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10538621801",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8753069,
+          19.2106038
+        ]
+      },
+      "properties": {
+        "junction_id": "10538621801",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1240.33,
+        "y": 1109.59
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10680197937",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8731245,
+          19.21106
+        ]
+      },
+      "properties": {
+        "junction_id": "10680197937",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1011.42,
+        "y": 1162.9
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10680197936",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8737456,
+          19.2110592
+        ]
+      },
+      "properties": {
+        "junction_id": "10680197936",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1076.74,
+        "y": 1162.01
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_10682712679_2222708697",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8726007,
+          19.2046904
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_10682712679_2222708697",
+        "tls_id": "cluster_10682712679_2222708697",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 947.71,
+        "y": 458.39
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10682712677",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.871598,
+          19.2046635
+        ]
+      },
+      "properties": {
+        "junction_id": "10682712677",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 842.21,
+        "y": 456.7
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10939688204",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.875538,
+          19.2075994
+        ]
+      },
+      "properties": {
+        "junction_id": "10939688204",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1260.58,
+        "y": 776.68
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10939688196",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.875641,
+          19.2067753
+        ]
+      },
+      "properties": {
+        "junction_id": "10939688196",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1270.3,
+        "y": 685.31
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10945623000",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8765031,
+          19.2072418
+        ]
+      },
+      "properties": {
+        "junction_id": "10945623000",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1361.6,
+        "y": 735.85
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11033642834",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8719141,
+          19.2043709
+        ]
+      },
+      "properties": {
+        "junction_id": "11033642834",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 875.06,
+        "y": 423.9
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11033642833",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8718148,
+          19.2036676
+        ]
+      },
+      "properties": {
+        "junction_id": "11033642833",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 863.67,
+        "y": 346.17
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11048003818",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8734323,
+          19.209568
+        ]
+      },
+      "properties": {
+        "junction_id": "11048003818",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1041.77,
+        "y": 997.33
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_11048003813_11048003817",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8734187,
+          19.2093982
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_11048003813_11048003817",
+        "tls_id": "cluster_11048003813_11048003817",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 1040.11,
+        "y": 978.54
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11048003819",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8741116,
+          19.209522
+        ]
+      },
+      "properties": {
+        "junction_id": "11048003819",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1113.16,
+        "y": 991.36
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11048003821",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8741077,
+          19.2094501
+        ]
+      },
+      "properties": {
+        "junction_id": "11048003821",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1112.65,
+        "y": 983.4
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11048003816",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8741033,
+          19.2093155
+        ]
+      },
+      "properties": {
+        "junction_id": "11048003816",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1112.01,
+        "y": 968.51
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_11047993911_12296802567",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8754157,
+          19.2101877
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_11047993911_12296802567",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1251.21,
+        "y": 1063.38
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11056606430",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8763671,
+          19.2077593
+        ]
+      },
+      "properties": {
+        "junction_id": "11056606430",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1348.0,
+        "y": 793.31
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11056606429",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8763858,
+          19.2083932
+        ]
+      },
+      "properties": {
+        "junction_id": "11056606429",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1350.82,
+        "y": 863.47
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11056629002",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8754609,
+          19.2067774
+        ]
+      },
+      "properties": {
+        "junction_id": "11056629002",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1251.36,
+        "y": 685.77
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172976332",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8753125,
+          19.2074446
+        ]
+      },
+      "properties": {
+        "junction_id": "14172976332",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1236.65,
+        "y": 759.83
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11066413584",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8722825,
+          19.2115941
+        ]
+      },
+      "properties": {
+        "junction_id": "11066413584",
+        "tls_id": "11066413584",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 923.59,
+        "y": 1223.11
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11047966678",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8761325,
+          19.2101986
+        ]
+      },
+      "properties": {
+        "junction_id": "11047966678",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1326.62,
+        "y": 1063.67
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10538621784",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8745694,
+          19.2110829
+        ]
+      },
+      "properties": {
+        "junction_id": "10538621784",
+        "tls_id": "10538621784",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 1163.42,
+        "y": 1163.58
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "12915391894",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8743418,
+          19.2057435
+        ]
+      },
+      "properties": {
+        "junction_id": "12915391894",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1132.26,
+        "y": 572.75
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "12915391893",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8736302,
+          19.205763
+        ]
+      },
+      "properties": {
+        "junction_id": "12915391893",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1057.44,
+        "y": 575.82
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11192884543",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8760916,
+          19.205696
+        ]
+      },
+      "properties": {
+        "junction_id": "11192884543",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1316.23,
+        "y": 565.24
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11192884540",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8764065,
+          19.2056936
+        ]
+      },
+      "properties": {
+        "junction_id": "11192884540",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1349.35,
+        "y": 564.57
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1180784814",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8697544,
+          19.2092047
+        ]
+      },
+      "properties": {
+        "junction_id": "1180784814",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 654.46,
+        "y": 961.84
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_12296544492_12296587332",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8703851,
+          19.210336
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_12296544492_12296587332",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 722.33,
+        "y": 1086.27
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "7352254979",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8703776,
+          19.2102241
+        ]
+      },
+      "properties": {
+        "junction_id": "7352254979",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 721.39,
+        "y": 1073.89
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3792771180",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8711954,
+          19.2064005
+        ]
+      },
+      "properties": {
+        "junction_id": "3792771180",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 802.22,
+        "y": 649.53
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "8653932464",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8710931,
+          19.2111031
+        ]
+      },
+      "properties": {
+        "junction_id": "8653932464",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 797.83,
+        "y": 1170.28
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_1180802020_12296478375_12296544494_3105782022",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8745034,
+          19.2102058
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_1180802020_12296478375_12296544494_3105782022",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1155.29,
+        "y": 1066.56
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10538621783",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8741517,
+          19.2111005
+        ]
+      },
+      "properties": {
+        "junction_id": "10538621783",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1119.51,
+        "y": 1166.06
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "12333951860",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8740825,
+          19.2088218
+        ]
+      },
+      "properties": {
+        "junction_id": "12333951860",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1109.15,
+        "y": 913.88
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708746",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8736576,
+          19.2049596
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708746",
+        "tls_id": "2222708746",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 1059.24,
+        "y": 486.84
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708742",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8743663,
+          19.2049532
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708742",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1133.77,
+        "y": 485.22
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1180802031",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8745779,
+          19.2118912
+        ]
+      },
+      "properties": {
+        "junction_id": "1180802031",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1165.4,
+        "y": 1253.06
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_11033657257_11192884549_13723075800_13723086701_#3more",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8725814,
+          19.2058118
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_11033657257_11192884549_13723075800_13723086701_#3more",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 947.2,
+        "y": 582.57
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "4357075044",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8693407,
+          19.2057912
+        ]
+      },
+      "properties": {
+        "junction_id": "4357075044",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 606.32,
+        "y": 584.46
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_13730011096_2222708678",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.871677,
+          19.2058131
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_13730011096_2222708678",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 852.08,
+        "y": 583.88
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14028331607",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.867081,
+          19.2088687
+        ]
+      },
+      "properties": {
+        "junction_id": "14028331607",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 372.83,
+        "y": 928.08
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14028308300",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.86736,
+          19.2093738
+        ]
+      },
+      "properties": {
+        "junction_id": "14028308300",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 402.86,
+        "y": 983.64
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14028331641",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8668995,
+          19.2087249
+        ]
+      },
+      "properties": {
+        "junction_id": "14028331641",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 353.54,
+        "y": 912.39
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14028331610",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8672553,
+          19.2093295
+        ]
+      },
+      "properties": {
+        "junction_id": "14028331610",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 391.79,
+        "y": 978.87
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_14028392771_14028630387",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8663844,
+          19.2079251
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_14028392771_14028630387",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 298.28,
+        "y": 824.51
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_10156895287_14028392757_2222708982",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8669319,
+          19.2086887
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_10156895287_14028392757_2222708982",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 356.9,
+        "y": 908.34
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14028612396",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8667615,
+          19.2101243
+        ]
+      },
+      "properties": {
+        "junction_id": "14028612396",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 340.93,
+        "y": 1067.5
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14028612373",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8673838,
+          19.2097899
+        ]
+      },
+      "properties": {
+        "junction_id": "14028612373",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 405.93,
+        "y": 1029.68
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14028612395",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8667681,
+          19.210317
+        ]
+      },
+      "properties": {
+        "junction_id": "14028612395",
+        "tls_id": "14028612395",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 341.88,
+        "y": 1088.82
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14028612392",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8672906,
+          19.2102
+        ]
+      },
+      "properties": {
+        "junction_id": "14028612392",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 396.68,
+        "y": 1075.2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14028612394",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8667674,
+          19.210428
+        ]
+      },
+      "properties": {
+        "junction_id": "14028612394",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 341.96,
+        "y": 1101.11
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14028630395",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8662177,
+          19.2072576
+        ]
+      },
+      "properties": {
+        "junction_id": "14028630395",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 279.85,
+        "y": 750.83
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14169558783",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8690225,
+          19.2102353
+        ]
+      },
+      "properties": {
+        "junction_id": "14169558783",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 578.88,
+        "y": 1076.87
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14169558779",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8690125,
+          19.2108949
+        ]
+      },
+      "properties": {
+        "junction_id": "14169558779",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 578.72,
+        "y": 1149.91
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "12333963861",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.873027,
+          19.2094739
+        ]
+      },
+      "properties": {
+        "junction_id": "12333963861",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 999.02,
+        "y": 987.43
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172679392",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8733738,
+          19.2088747
+        ]
+      },
+      "properties": {
+        "junction_id": "14172679392",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1034.68,
+        "y": 920.64
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172976327",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8747607,
+          19.2069141
+        ]
+      },
+      "properties": {
+        "junction_id": "14172976327",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1177.9,
+        "y": 701.8
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172976307",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8747604,
+          19.2067857
+        ]
+      },
+      "properties": {
+        "junction_id": "14172976307",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1177.7,
+        "y": 687.59
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172976326",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8752899,
+          19.206913
+        ]
+      },
+      "properties": {
+        "junction_id": "14172976326",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1233.56,
+        "y": 701.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172976323",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8752908,
+          19.2067794
+        ]
+      },
+      "properties": {
+        "junction_id": "14172976323",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1233.47,
+        "y": 686.21
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172983855",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8689608,
+          19.2114631
+        ]
+      },
+      "properties": {
+        "junction_id": "14172983855",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 574.05,
+        "y": 1212.88
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172983851",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8691618,
+          19.2115617
+        ]
+      },
+      "properties": {
+        "junction_id": "14172983851",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 595.33,
+        "y": 1223.54
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172964148",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8715256,
+          19.2077341
+        ]
+      },
+      "properties": {
+        "junction_id": "14172964148",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 838.76,
+        "y": 796.74
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172964150",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8716281,
+          19.2076373
+        ]
+      },
+      "properties": {
+        "junction_id": "14172964150",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 849.4,
+        "y": 785.9
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14173187331",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8718096,
+          19.211029
+        ]
+      },
+      "properties": {
+        "junction_id": "14173187331",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 873.08,
+        "y": 1161.16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14173187309",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8712715,
+          19.2108612
+        ]
+      },
+      "properties": {
+        "junction_id": "14173187309",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 816.26,
+        "y": 1143.28
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14173194915",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8721475,
+          19.2112646
+        ]
+      },
+      "properties": {
+        "junction_id": "14173194915",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 908.94,
+        "y": 1186.81
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14173194931",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8728058,
+          19.2117971
+        ]
+      },
+      "properties": {
+        "junction_id": "14173194931",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 978.9,
+        "y": 1244.92
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1180802066",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8730313,
+          19.2121271
+        ]
+      },
+      "properties": {
+        "junction_id": "1180802066",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1003.06,
+        "y": 1281.16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10939820711",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8743791,
+          19.2041531
+        ]
+      },
+      "properties": {
+        "junction_id": "10939820711",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1134.03,
+        "y": 396.62
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708548",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8743903,
+          19.2034871
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708548",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1134.31,
+        "y": 322.88
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_11809125780_11809125781_2222708481",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8741603,
+          19.2028068
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_11809125780_11809125781_2222708481",
+        "tls_id": "cluster_11809125780_11809125781_2222708481",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 1109.2,
+        "y": 247.85
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708468",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8748483,
+          19.2025979
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708468",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1181.28,
+        "y": 223.84
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708560",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8725814,
+          19.203582
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708560",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 944.18,
+        "y": 335.71
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708637",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8726953,
+          19.2041674
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708637",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 956.95,
+        "y": 400.37
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708547",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8740254,
+          19.2034648
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708547",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1095.9,
+        "y": 320.88
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708744",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8739795,
+          19.2049567
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708744",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1093.09,
+        "y": 486.1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708556",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8728856,
+          19.2035185
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708556",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 976.09,
+        "y": 328.28
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708633",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8730091,
+          19.2041326
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708633",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 989.91,
+        "y": 396.11
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_10556481078_2222709064",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8675312,
+          19.2104173
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_10556481078_2222709064",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 422.28,
+        "y": 1098.95
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222709067",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8649996,
+          19.2104626
+        ]
+      },
+      "properties": {
+        "junction_id": "2222709067",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 156.08,
+        "y": 1107.22
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708545",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8736576,
+          19.2034885
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708545",
+        "tls_id": "2222708545",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 1057.25,
+        "y": 323.97
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708493",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8736303,
+          19.2029071
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708493",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1053.59,
+        "y": 259.64
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708602",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8761888,
+          19.2039723
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708602",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1324.13,
+        "y": 374.28
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "9199589329",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.876095,
+          19.2035774
+        ]
+      },
+      "properties": {
+        "junction_id": "9199589329",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1313.73,
+        "y": 330.68
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708451",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8763536,
+          19.2045291
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708451",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1342.22,
+        "y": 435.72
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708747",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8733112,
+          19.2049626
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708747",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1022.81,
+        "y": 487.62
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708647",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8724139,
+          19.2042018
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708647",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 927.4,
+        "y": 404.54
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708562",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8725088,
+          19.2035926
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708562",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 936.56,
+        "y": 336.97
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1648175865",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8784559,
+          19.2043717
+        ]
+      },
+      "properties": {
+        "junction_id": "1648175865",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1563.12,
+        "y": 415.59
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "3792771190",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8704786,
+          19.2082582
+        ]
+      },
+      "properties": {
+        "junction_id": "3792771190",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 729.35,
+        "y": 856.12
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_11033707977_3792771186",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.86972,
+          19.2075289
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_11033707977_3792771186",
+        "tls_id": "cluster_11033707977_3792771186",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 648.57,
+        "y": 776.35
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11033657251",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8711661,
+          19.2058853
+        ]
+      },
+      "properties": {
+        "junction_id": "11033657251",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 798.44,
+        "y": 592.52
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "4357098593",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8654866,
+          19.2086089
+        ]
+      },
+      "properties": {
+        "junction_id": "4357098593",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 204.78,
+        "y": 901.37
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10079336606",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8729858,
+          19.2089036
+        ]
+      },
+      "properties": {
+        "junction_id": "10079336606",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 993.92,
+        "y": 924.34
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "5268302356",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8744141,
+          19.2088004
+        ]
+      },
+      "properties": {
+        "junction_id": "5268302356",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1144.0,
+        "y": 911.08
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1648175930",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8773009,
+          19.2079912
+        ]
+      },
+      "properties": {
+        "junction_id": "1648175930",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1446.52,
+        "y": 817.79
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2222708820",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8774548,
+          19.2056478
+        ]
+      },
+      "properties": {
+        "junction_id": "2222708820",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1459.55,
+        "y": 558.15
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10216520717",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8703764,
+          19.2112635
+        ]
+      },
+      "properties": {
+        "junction_id": "10216520717",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 722.67,
+        "y": 1188.97
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_8653948686_8653948689",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8739107,
+          19.2105839
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_8653948686_8653948689",
+        "tls_id": "cluster_8653948686_8653948689",
+        "junction_type": "traffic_light",
+        "is_signalized": true,
+        "x": 1093.46,
+        "y": 1109.18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_12296562472_8653948685",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8738783,
+          19.2102131
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_12296562472_8653948685",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1089.55,
+        "y": 1068.17
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "8653948690",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8739778,
+          19.2114829
+        ]
+      },
+      "properties": {
+        "junction_id": "8653948690",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1101.74,
+        "y": 1208.62
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "9199589330",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.876488,
+          19.203477
+        ]
+      },
+      "properties": {
+        "junction_id": "9199589330",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 1354.93,
+        "y": 319.07
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1178614129",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8677495,
+          19.2083734
+        ]
+      },
+      "properties": {
+        "junction_id": "1178614129",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 442.47,
+        "y": 872.38
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "349131633",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8636745,
+          19.2038409
+        ]
+      },
+      "properties": {
+        "junction_id": "349131633",
+        "tls_id": null,
+        "junction_type": "dead_end",
+        "is_signalized": false,
+        "x": 7.72,
+        "y": 375.84
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_10079336604_1180784779_12296544497_12296544498",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8730213,
+          19.2102351
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_10079336604_1180784779_12296544497_12296544498",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 999.45,
+        "y": 1071.71
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1180812204",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8774382,
+          19.2101506
+        ]
+      },
+      "properties": {
+        "junction_id": "1180812204",
+        "tls_id": null,
+        "junction_type": "dead_end",
+        "is_signalized": false,
+        "x": 1463.88,
+        "y": 1056.68
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_11033657254_11033707978_11166269682_11166269683",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8696252,
+          19.2058642
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_11033657254_11033707978_11166269682_11166269683",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 636.35,
+        "y": 592.17
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10277314001",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8718008,
+          19.2145709
+        ]
+      },
+      "properties": {
+        "junction_id": "10277314001",
+        "tls_id": null,
+        "junction_type": "dead_end",
+        "is_signalized": false,
+        "x": 876.95,
+        "y": 1553.3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_11012174109_11033657249_1180767121_9717246523",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8665905,
+          19.205979
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_11012174109_11033657249_1180767121_9717246523",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 317.32,
+        "y": 608.79
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_11027163315_11027163316_1180767119_14172991249_#2more",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8690442,
+          19.2095601
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_11027163315_11027163316_1180767119_14172991249_#2more",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 580.25,
+        "y": 1002.1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14172991259",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.869082,
+          19.210192
+        ]
+      },
+      "properties": {
+        "junction_id": "14172991259",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 585.08,
+        "y": 1072.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cluster_1180784803_12296544481_12296544493_14169558776_#1more",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8691368,
+          19.2103308
+        ]
+      },
+      "properties": {
+        "junction_id": "cluster_1180784803_12296544481_12296544493_14169558776_#1more",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 591.03,
+        "y": 1087.3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "10156895294",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.867497,
+          19.2125708
+        ]
+      },
+      "properties": {
+        "junction_id": "10156895294",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 421.6,
+        "y": 1337.4
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "13748560588",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.865393,
+          19.206881
+        ]
+      },
+      "properties": {
+        "junction_id": "13748560588",
+        "tls_id": null,
+        "junction_type": "dead_end",
+        "is_signalized": false,
+        "x": 192.59,
+        "y": 710.2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1180816983",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8719563,
+          19.2145726
+        ]
+      },
+      "properties": {
+        "junction_id": "1180816983",
+        "tls_id": null,
+        "junction_type": "dead_end",
+        "is_signalized": false,
+        "x": 893.31,
+        "y": 1553.29
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1178623178",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.865984,
+          19.2059772
+        ]
+      },
+      "properties": {
+        "junction_id": "1178623178",
+        "tls_id": null,
+        "junction_type": "dead_end",
+        "is_signalized": false,
+        "x": 253.53,
+        "y": 609.37
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2249268453",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8682598,
+          19.2095009
+        ]
+      },
+      "properties": {
+        "junction_id": "2249268453",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 497.67,
+        "y": 996.55
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "11012174108",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.866127,
+          19.2061329
+        ]
+      },
+      "properties": {
+        "junction_id": "11012174108",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 268.78,
+        "y": 626.43
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2249268442",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8676641,
+          19.2084736
+        ]
+      },
+      "properties": {
+        "junction_id": "2249268442",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 433.62,
+        "y": 883.59
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "349131637",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8679097,
+          19.2089872
+        ]
+      },
+      "properties": {
+        "junction_id": "349131637",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 460.15,
+        "y": 940.13
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14028242236",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8713493,
+          19.2057462
+        ]
+      },
+      "properties": {
+        "junction_id": "14028242236",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 817.52,
+        "y": 576.89
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14028242242",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8707495,
+          19.2057529
+        ]
+      },
+      "properties": {
+        "junction_id": "14028242242",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 754.44,
+        "y": 578.4
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "13723058973",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.869118,
+          19.2108894
+        ]
+      },
+      "properties": {
+        "junction_id": "13723058973",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 589.81,
+        "y": 1149.17
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "13723058960",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8685782,
+          19.214547
+        ]
+      },
+      "properties": {
+        "junction_id": "13723058960",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 538.0,
+        "y": 1554.8
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "13733935621",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8656995,
+          19.2063266
+        ]
+      },
+      "properties": {
+        "junction_id": "13733935621",
+        "tls_id": null,
+        "junction_type": "dead_end",
+        "is_signalized": false,
+        "x": 224.08,
+        "y": 648.42
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1263753932#0-AddedOffRampNode",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8669115,
+          19.2076324
+        ]
+      },
+      "properties": {
+        "junction_id": "1263753932#0-AddedOffRampNode",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 353.33,
+        "y": 791.43
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "1178625409",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8674758,
+          19.2083588
+        ]
+      },
+      "properties": {
+        "junction_id": "1178625409",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 413.66,
+        "y": 871.12
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "13723086724",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8735911,
+          19.2005868
+        ]
+      },
+      "properties": {
+        "junction_id": "13723086724",
+        "tls_id": null,
+        "junction_type": "dead_end",
+        "is_signalized": false,
+        "x": 1046.33,
+        "y": 2.81
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "7366152051",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8738021,
+          19.2005639
+        ]
+      },
+      "properties": {
+        "junction_id": "7366152051",
+        "tls_id": null,
+        "junction_type": "dead_end",
+        "is_signalized": false,
+        "x": 1068.49,
+        "y": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "12296544490",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8774354,
+          19.2100805
+        ]
+      },
+      "properties": {
+        "junction_id": "12296544490",
+        "tls_id": null,
+        "junction_type": "dead_end",
+        "is_signalized": false,
+        "x": 1463.49,
+        "y": 1048.93
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2249268491",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8676308,
+          19.2142242
+        ]
+      },
+      "properties": {
+        "junction_id": "2249268491",
+        "tls_id": null,
+        "junction_type": "dead_end",
+        "is_signalized": false,
+        "x": 437.92,
+        "y": 1520.28
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "349131639",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8684972,
+          19.2120871
+        ]
+      },
+      "properties": {
+        "junction_id": "349131639",
+        "tls_id": null,
+        "junction_type": "dead_end",
+        "is_signalized": false,
+        "x": 526.14,
+        "y": 1282.57
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "215479372-AddedOffRampNode",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8684596,
+          19.2103823
+        ]
+      },
+      "properties": {
+        "junction_id": "215479372-AddedOffRampNode",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 519.88,
+        "y": 1093.88
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2249268421",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8635999,
+          19.2039357
+        ]
+      },
+      "properties": {
+        "junction_id": "2249268421",
+        "tls_id": null,
+        "junction_type": "dead_end",
+        "is_signalized": false,
+        "x": 0.0,
+        "y": 386.43
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "215479382-AddedOnRampNode",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.868213,
+          19.2098431
+        ]
+      },
+      "properties": {
+        "junction_id": "215479382-AddedOnRampNode",
+        "tls_id": null,
+        "junction_type": "priority",
+        "is_signalized": false,
+        "x": 493.21,
+        "y": 1034.5
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "2249268465",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8683689,
+          19.212094
+        ]
+      },
+      "properties": {
+        "junction_id": "2249268465",
+        "tls_id": null,
+        "junction_type": "dead_end",
+        "is_signalized": false,
+        "x": 512.66,
+        "y": 1283.5
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "13748560589",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.8653657,
+          19.2069142
+        ]
+      },
+      "properties": {
+        "junction_id": "13748560589",
+        "tls_id": null,
+        "junction_type": "dead_end",
+        "is_signalized": false,
+        "x": 189.77,
+        "y": 713.91
+      }
+    }
+  ]
+}

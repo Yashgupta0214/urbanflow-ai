@@ -1,0 +1,11 @@
+{
+  "scenario_id": "normal",
+  "name": "Normal Traffic",
+  "description": "Moderate baseline vehicle density across the 3x3 connected city grid with no active incidents.",
+  "random_seed": 42,
+  "duration": 600,
+  "vehicle_demand": 100,
+  "control_mode": "fixed",
+  "incidents": [],
+  "emergency_dispatches": []
+}

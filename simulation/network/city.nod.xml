@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-28T17:30:48.915823+05:30 by Eclipse SUMO netconvert 1.29.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="C:\Users\Anand Kumar\Desktop\thakur_hackathon\simulation\network\city.nod.xml"/>
+        <edge-files value="C:\Users\Anand Kumar\Desktop\thakur_hackathon\simulation\network\city.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="C:\Users\Anand Kumar\Desktop\thakur_hackathon\simulation\network\city.net.xml"/>
+        <plain-output-prefix value="C:\Users\Anand Kumar\Desktop\thakur_hackathon\simulation\network\city"/>
+    </output>
+
+    <processing>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.lanewidth value="3.5"/>
+    </building_defaults>
+
+    <tls_building>
+        <tls.guess value="true"/>
+        <tls.green.time value="28"/>
+        <tls.yellow.time value="3"/>
+        <tls.allred.time value="1"/>
+        <tls.default-type value="static"/>
+    </tls_building>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.corner-detail value="5"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<nodes version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <location netOffset="0.00,0.00" convBoundary="-235.00,-255.00,770.00,765.00" origBoundary="-235.00,-255.00,770.00,765.00" projParameter="!"/>
+
+    <node id="A0" x="-10.00" y="-40.00" type="traffic_light" tl="A0"/>
+    <node id="A1" x="35.00" y="255.00" type="traffic_light" tl="A1"/>
+    <node id="A2" x="-25.00" y="515.00" type="traffic_light" tl="A2"/>
+    <node id="B0" x="260.00" y="-10.00" type="traffic_light" tl="B0"/>
+    <node id="B1" x="285.00" y="235.00" type="traffic_light" tl="B1"/>
+    <node id="B2" x="235.00" y="545.00" type="traffic_light" tl="B2"/>
+    <node id="C0" x="560.00" y="35.00" type="traffic_light" tl="C0"/>
+    <node id="C1" x="535.00" y="285.00" type="traffic_light" tl="C1"/>
+    <node id="C2" x="505.00" y="495.00" type="traffic_light" tl="C2"/>
+    <node id="E0" x="770.00" y="95.00" type="dead_end"/>
+    <node id="E1" x="765.00" y="270.00" type="dead_end"/>
+    <node id="E2" x="725.00" y="560.00" type="dead_end"/>
+    <node id="NA" x="-70.00" y="735.00" type="dead_end"/>
+    <node id="NB" x="205.00" y="765.00" type="dead_end"/>
+    <node id="NC" x="535.00" y="710.00" type="dead_end"/>
+    <node id="SA" x="-45.00" y="-255.00" type="dead_end"/>
+    <node id="SB" x="290.00" y="-230.00" type="dead_end"/>
+    <node id="SC" x="605.00" y="-180.00" type="dead_end"/>
+    <node id="W0" x="-230.00" y="-110.00" type="dead_end"/>
+    <node id="W1" x="-205.00" y="235.00" type="dead_end"/>
+    <node id="W2" x="-235.00" y="590.00" type="dead_end"/>
+</nodes>
