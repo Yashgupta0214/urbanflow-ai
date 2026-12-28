@@ -7,7 +7,7 @@ import { api } from "@/lib/api";
 import { friendlyRoadName } from "@/lib/labels";
 import type { SimulationSnapshot } from "@/types";
 
-// Free, zero-API-key dark vector basemap from OpenFreeMap — razor-sharp real Mumbai streets & buildings!
+// Free, zero-API-key dark vector basemap from OpenFreeMap â€” razor-sharp real Mumbai streets & buildings!
 const REAL_DARK_MAP_STYLE = "https://tiles.openfreemap.org/styles/dark";
 
 function registerSprites(map: maplibregl.Map) {
@@ -250,75 +250,23 @@ function buildDynamicRoadsFC(staticRoads: any, snapshot: SimulationSnapshot | nu
 }
 
 function buildVehiclesFC(snapshot: SimulationSnapshot | null) {
-  const metersPerDegLat = 111320;
-  const metersPerDegLon = 111320 * Math.cos((19.207 * Math.PI) / 180);
-  const minGapMeters = 12.0; // Guaranteed clean bumper-to-bumper inline spacing
+  const features = (snapshot?.vehicles ?? []).map((v) => {
+    const known = ["car", "bus", "truck", "motorcycle", "ambulance", "fire_engine"].includes(v.type);
+    return {
 
-  // Group vehicles by edge so cars on the same road line up neatly front-to-back
-  const byEdge = new Map<string, typeof snapshot extends null ? never : NonNullable<SimulationSnapshot>["vehicles"]>();
-  for (const v of snapshot?.vehicles || []) {
-    const key = v.edge_id || "_junction";
-    const list = byEdge.get(key);
-    if (list) list.push(v);
-    else byEdge.set(key, [v]);
-  }
-
-  const features: any[] = [];
-  byEdge.forEach((group) => {
-    // Use dominant forward vector for this road segment to sort front-to-back
-    const refAngle = group[0]?.angle ?? 0;
-    const rad0 = (refAngle * Math.PI) / 180;
-    const ux = Math.sin(rad0);
-    const uy = Math.cos(rad0);
-
-    // Sort front-most vehicle first along heading
-    const sorted = [...group].sort((a, b) => {
-      const pa = a.lon * metersPerDegLon * ux + a.lat * metersPerDegLat * uy;
-      const pb = b.lon * metersPerDegLon * ux + b.lat * metersPerDegLat * uy;
-      return pb - pa;
-    });
-
-    const placed: Array<{ lon: number; lat: number }> = [];
-    for (const v of sorted) {
-      const known = ["car", "bus", "truck", "motorcycle", "ambulance", "fire_engine"].includes(v.type);
-      const rad = (v.angle * Math.PI) / 180;
-      const fx = Math.sin(rad);
-      const fy = Math.cos(rad);
-      let lon = v.lon;
-      let lat = v.lat;
-
-      // Keep vehicle strictly inline behind any closer vehicle ahead
-      for (let attempt = 0; attempt < 16; attempt++) {
-        let tooClose = false;
-        for (const p of placed) {
-          const dx = (lon - p.lon) * metersPerDegLon;
-          const dy = (lat - p.lat) * metersPerDegLat;
-          if (Math.hypot(dx, dy) < minGapMeters) {
-            tooClose = true;
-            break;
-          }
-        }
-        if (!tooClose) break;
-        lon -= (fx * 3.5) / metersPerDegLon;
-        lat -= (fy * 3.5) / metersPerDegLat;
-      }
-
-      placed.push({ lon, lat });
-      features.push({
-        type: "Feature",
-        geometry: { type: "Point", coordinates: [lon, lat] },
-        properties: {
-          id: v.id,
-          type: v.type,
-          icon: known ? `veh-${v.type}` : "veh-car",
-          speed: v.speed,
-          angle: v.angle,
-          edge_id: v.edge_id,
-          is_emergency: v.type === "ambulance" || v.type === "fire_engine" ? 1 : 0,
-        },
-      });
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [v.lon, v.lat] },
+      properties: {
+        id: v.id,
+        type: v.type,
+        icon: known ? `veh-${v.type}` : "veh-car",
+        speed: v.speed,
+        angle: v.angle,
+        edge_id: v.edge_id,
+        is_emergency: v.type === "ambulance" || v.type === "fire_engine" ? 1 : 0,
+      },
     }
-  });
+  })
 
   return { type: "FeatureCollection", features };
 }
@@ -900,14 +848,68 @@ export function CityMap() {
     };
   }, [setSelected]);
 
+  const motion = useRef({
+    id: "",
+    time: -1,
+    received: 0,
+    points: new Map<string, { coordinates: number[]; properties: { angle: number } }>(),
+  })
+
+  useEffect(() => {
+    if (!mapReady) return
+    const source = mapRef.current?.getSource("vehicles-src") as maplibregl.GeoJSONSource | undefined
+    if (!source) return
+
+    const previous = motion.current
+    const received = performance.now()
+    const time = snapshot?.sim_time ?? -1
+    const id = snapshot?.simulation_id ?? ""
+    const continuous = previous.id === id && time > previous.time && previous.points.size > 0
+    const duration = Math.min(4000, Math.max(100, received - previous.received))
+    const data = buildVehiclesFC(snapshot)
+    const points: typeof previous.points = new Map()
+    const moves: Array<(progress: number) => void> = []
+    for (const { geometry, properties } of data.features) {
+      const coordinates = geometry.coordinates
+      points.set(properties.id, { coordinates, properties })
+      const start = previous.points.get(properties.id)
+      if (!continuous || !start) continue
+      const [x, y] = start.coordinates
+      const [lon, lat] = coordinates
+      const angle = start.properties.angle
+      const turn = ((properties.angle - angle + 540) % 360) - 180
+      if (x === lon && y === lat && turn === 0) continue
+      moves.push((progress) => {
+        coordinates[0] = x + (lon - x) * progress
+        coordinates[1] = y + (lat - y) * progress
+        properties.angle = angle + turn * progress
+      })
+    }
+    motion.current = { id, time, received, points }
+
+    let frame = 0
+    let lastDraw = -Infinity
+    const draw = (now: number) => {
+      const progress = Math.min(1, Math.max(0, (now - received) / duration))
+      // Avoid queuing GeoJSON work faster than MapLibre can process it.
+      if (progress === 1 || (now - lastDraw >= 32 && source.loaded())) {
+        for (const move of moves) move(progress)
+        source.setData(data as any)
+        lastDraw = now
+      }
+      if (progress < 1) frame = requestAnimationFrame(draw)
+    }
+    if (moves.length) draw(received)
+    else source.setData(data as any)
+    return () => cancelAnimationFrame(frame)
+  }, [snapshot, mapReady])
+
   const lastRoadDrawRef = useRef<{ t: number; inc: number }>({ t: -1, inc: -1 });
 
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady || !staticRoadsRef.current || !staticIntersRef.current) return;
 
-    // Always update live vehicles & signals immediately for smooth motion
-    (map.getSource("vehicles-src") as maplibregl.GeoJSONSource | undefined)?.setData(buildVehiclesFC(snapshot) as any);
     (map.getSource("signals-src") as maplibregl.GeoJSONSource | undefined)?.setData(
       buildSignalsFC(staticIntersRef.current, snapshot) as any
     );
@@ -974,15 +976,15 @@ export function CityMap() {
         <div className="pointer-events-none absolute bottom-14 left-1/2 z-30 -translate-x-1/2 rounded border border-uf-border bg-uf-surface/95 px-4 py-2 text-[11px] text-uf-text shadow-lg backdrop-blur">
           <div className="flex flex-wrap items-center gap-3 whitespace-nowrap">
             <span className="font-semibold capitalize text-white">
-              {hoveredInfo.type} · {hoveredInfo.kmh} km/h
+              {hoveredInfo.type} Â· {hoveredInfo.kmh} km/h
             </span>
             <span className="text-uf-border">|</span>
             <span><span className="font-bold text-emerald-400">S</span> {hoveredInfo.startName}</span>
-            <span className="text-uf-dim">→</span>
+            <span className="text-uf-dim">â†’</span>
             <span><span className="font-bold text-red-400">F</span> {hoveredInfo.endName}</span>
             <span className="text-uf-border">|</span>
-            <span className="text-amber-400">┄ Normal</span>
-            <span className="text-emerald-400">━ AI ({hoveredInfo.note})</span>
+            <span className="text-amber-400">â”„ Normal</span>
+            <span className="text-emerald-400">â” AI ({hoveredInfo.note})</span>
           </div>
         </div>
       )}

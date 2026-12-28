@@ -48,7 +48,10 @@ export const useSimStore = create<SimStore>((set) => ({
     "predicted-congestion": false,
   },
 
-  setActiveSimId: (id) => set({ activeSimId: id }),
+  setActiveSimId: (id) => set((state) => {
+    if (id === state.activeSimId) return state;
+    return { activeSimId: id, snapshot: null, selected: null, wsConnected: false };
+  }),
   setSnapshot: (snap) => set({ snapshot: snap }),
   setWsConnected: (wsConnected) => set({ wsConnected }),
   setSelected: (selected) => set({ selected }),

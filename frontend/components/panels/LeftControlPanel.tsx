@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   AlertTriangle,
@@ -41,6 +41,20 @@ export function LeftControlPanel() {
   const [scenarioId, setScenarioId] = useState("compound_emergency");
   const [controlMode, setControlMode] = useState<"fixed" | "optimized">("optimized");
   const [busy, setBusy] = useState(false);
+  const [waitingForTraffic, setWaitingForTraffic] = useState(false);
+  const lastError = useSimStore((s) => s.lastError);
+  useEffect(() => {
+    if (!waitingForTraffic) return;
+    if (snapshot || lastError) {
+      setWaitingForTraffic(false);
+      return;
+    }
+    const timer = setTimeout(() => {
+      setWaitingForTraffic(false);
+      setLastError("Still waiting for the first traffic update. Check the simulation connection.");
+    }, 15000);
+    return () => clearTimeout(timer);
+  }, [waitingForTraffic, snapshot, lastError, setLastError]);
   const [eventBusy, setEventBusy] = useState(false);
   const [eventFeedback, setEventFeedback] = useState<string | null>(null);
 
@@ -94,6 +108,7 @@ export function LeftControlPanel() {
         speed_multiplier: speedMultiplier,
       });
       setActiveSimId(created.id);
+      setWaitingForTraffic(true);
       await api.startSimulation(created.id);
     } catch (e: any) {
       setLastError(e.message || "Failed to start simulation");
@@ -247,11 +262,11 @@ export function LeftControlPanel() {
         <div className="grid grid-cols-4 gap-1">
           <button
             onClick={handleStart}
-            disabled={busy || !scenarios.length}
+            disabled={busy || waitingForTraffic || !scenarios.length}
             className="col-span-2 flex items-center justify-center gap-1 rounded bg-blue-600 px-2 py-1.5 text-xs font-medium text-white hover:bg-blue-500 disabled:opacity-60"
           >
             <Play className="h-3.5 w-3.5" />
-            {busy ? "Starting..." : "Start"}
+            {waitingForTraffic ? "Connecting..." : busy && !isRunning && !isPaused ? "Starting..." : "Start"}
           </button>
           <button
             onClick={handlePauseResume}

@@ -12,6 +12,7 @@ import json
 import logging
 import os
 import queue
+import subprocess
 import sys
 import threading
 import time
@@ -120,8 +121,6 @@ class SimulationWorker(threading.Thread):
         self.status = "STARTING"
         self._stop_requested = False
         self._paused = False
-        self._traci_label = f"uf_{simulation_id}_{uuid.uuid4().hex[:6]}"
-        self._traci = None
 
         # Runtime state
         self.sim_time: float = 0.0
@@ -178,7 +177,10 @@ class SimulationWorker(threading.Thread):
         from sumo_env import configure_sumo_env, find_binary
 
         configure_sumo_env()
-        self._traci = traci
+        from sumolib.miscutils import getFreeSocketPort
+
+        process = None
+        conn = None
 
         try:
             sumo_bin = find_binary("sumo")
@@ -212,8 +214,18 @@ class SimulationWorker(threading.Thread):
                 "true",
             ]
             logger.info("Starting SUMO for %s: %s", self.simulation_id, " ".join(cmd))
-            traci.start(cmd, label=self._traci_label)
-            conn = traci.getConnection(self._traci_label)
+            # Avoid IPv6 localhost fallback and TraCI's one-second retry delay.
+            port = getFreeSocketPort()
+            if not port:
+                raise RuntimeError("No available SUMO port")
+            process = subprocess.Popen(cmd + ["--remote-port", str(port)])
+            # A refused connection on Windows can block for two seconds while
+            # SUMO opens its listener. Give the process a short head start.
+            if sys.platform == "win32":
+                time.sleep(0.15)
+            conn = traci.connect(
+                port, host="127.0.0.1", proc=process, numRetries=200, waitBetweenRetries=0.05
+            )
 
             self._set_status("RUNNING")
             self._update_db_status("RUNNING", started=True)
@@ -312,10 +324,14 @@ class SimulationWorker(threading.Thread):
             self._update_db_status("FAILED", ended=True)
         finally:
             try:
-                if self._traci is not None:
-                    self._traci.getConnection(self._traci_label).close()
+                if conn is not None:
+                    conn.close()
             except Exception:
-                pass
+                logger.debug("TraCI shutdown failed", exc_info=True)
+            finally:
+                if process is not None and process.poll() is None:
+                    process.kill()
+                    process.wait()
 
     def _drain_commands(self, conn: Any) -> None:
         while True:
@@ -726,16 +742,25 @@ class SimulationWorker(threading.Thread):
         return self._serialize_mission(mission)
 
     def _collect_vehicles(self, conn: Any) -> list[dict[str, Any]]:
+        import traci.constants as tc
+
+        # SUMO sends subscribed vehicle states with each simulation step.
+        fields = (tc.VAR_POSITION, tc.VAR_SPEED, tc.VAR_ANGLE, tc.VAR_ROAD_ID, tc.VAR_TYPE)
+        states = conn.vehicle.getAllSubscriptionResults()
         vehicles: list[dict[str, Any]] = []
         vids = conn.vehicle.getIDList()
         for vid in vids:
             try:
-                x, y = conn.vehicle.getPosition(vid)
+                state = states.get(vid)
+                if state is None:
+                    conn.vehicle.subscribe(vid, fields)
+                    state = conn.vehicle.getSubscriptionResults(vid)
+                x, y = state[tc.VAR_POSITION]
                 lon, lat = self.network.geo.xy_to_lonlat(x, y)
-                speed = float(conn.vehicle.getSpeed(vid))
-                angle = float(conn.vehicle.getAngle(vid))
-                edge_id = conn.vehicle.getRoadID(vid)
-                vtype = conn.vehicle.getTypeID(vid)
+                speed = float(state[tc.VAR_SPEED])
+                angle = float(state[tc.VAR_ANGLE])
+                edge_id = state[tc.VAR_ROAD_ID]
+                vtype = state[tc.VAR_TYPE]
                 if vid not in self.vehicle_depart_times:
                     self.vehicle_depart_times[vid] = self.sim_time
                     try:

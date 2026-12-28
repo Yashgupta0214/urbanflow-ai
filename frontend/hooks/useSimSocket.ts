@@ -41,16 +41,41 @@ export function useSimSocket() {
     let closedByUser = false;
     lastSeqRef.current = 0;
 
+    // Fetch the first frame while the socket connects, including on proxies without upgrades.
+    let pollTimer: ReturnType<typeof setTimeout>;
+    let polling = false;
+    const poll = async () => {
+      if (polling || closedByUser || ws?.readyState === WebSocket.OPEN) return;
+      polling = true;
+      try {
+        const snap = await api.getSnapshot(activeSimId);
+        if (!closedByUser && !useSimStore.getState().wsConnected && snap.simulation_id === activeSimId) {
+          setSnapshot(snap);
+        }
+      } catch {
+        // No snapshot is available until SUMO completes its first step.
+      } finally {
+        polling = false;
+      }
+      if (!closedByUser && !useSimStore.getState().wsConnected) {
+        pollTimer = setTimeout(poll, 500);
+      }
+    };
+    pollTimer = setTimeout(poll, 750);
+
     const connect = () => {
       if (closedByUser) return;
       const url = `${WS_BASE}/simulations/${activeSimId}/stream`;
       ws = new WebSocket(url);
 
       ws.onopen = () => {
+        if (closedByUser) return;
+        clearTimeout(pollTimer);
         setWsConnected(true);
       };
 
       ws.onmessage = (evt) => {
+        if (closedByUser || useSimStore.getState().activeSimId !== activeSimId) return;
         try {
           const msg = JSON.parse(evt.data);
           if (typeof msg.sequence === "number") {
@@ -62,6 +87,9 @@ export function useSimSocket() {
           if (msg.type === "simulation_snapshot" && msg.data) {
             setSnapshot(msg.data);
           } else if (msg.type === "simulation_status" && msg.data) {
+            if (msg.data.status === "FAILED") {
+              useSimStore.getState().setLastError(msg.data.error || "Simulation failed");
+            }
             const cur = useSimStore.getState().snapshot;
             if (cur && cur.simulation_id === activeSimId) {
               setSnapshot({ ...cur, status: msg.data.status });
@@ -79,6 +107,8 @@ export function useSimSocket() {
       ws.onclose = () => {
         setWsConnected(false);
         if (!closedByUser) {
+          clearTimeout(pollTimer);
+          pollTimer = setTimeout(poll, 200);
           reconnectTimer = setTimeout(connect, 2000);
         }
       };
@@ -88,6 +118,7 @@ export function useSimSocket() {
 
     return () => {
       closedByUser = true;
+      clearTimeout(pollTimer);
       if (reconnectTimer) clearTimeout(reconnectTimer);
       if (ws) ws.close();
       setWsConnected(false);
