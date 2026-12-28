@@ -44,7 +44,12 @@ Traditional urban intersections operate on **fixed-time signals** in isolation. 
 ### 1. 🗺️ Real Mumbai Digital Twin — Live Map (`/map`)
 Real OpenStreetMap roads of **Thakur Village, Kandivali East, Mumbai** rendered over watermark-free **OpenFreeMap** vector tiles (**Dark** & **Light** modes with matched road styling and crisp lane markings). Every live SUMO vehicle (car, bus, truck, motorcycle, ambulance, fire engine) aligns to exact WGS84 coordinates via `pyproj`, flanked by **10 real labeled streets**, **13 live 3-bulb traffic signals**, and a collapsible **Live Feed** panel.
 
-![UrbanFlow AI Real Mumbai Live Map](docs/screenshots/01-live-map.jpg)
+![UrbanFlow AI Real Mumbai Live Map](docs/screenshots/01-live-map.png)
+
+### 1b. ☀️ Light Mode Live Map (`/map` — Daylight Palette)
+Switch instantly between **Dark** and **Light** modes with the Sun/Moon toggle in the top nav — updating the frosted UI, contrast tokens, and OpenFreeMap basemap (`dark` ↔ `positron`) with crisp grey asphalt roads and white lane markings.
+
+![UrbanFlow AI Light Mode Live Map](docs/screenshots/01b-live-map-light.png)
 
 ---
 
@@ -55,7 +60,7 @@ Responsive traffic operations centre (with **Dark & Light mode** toggle, obsidia
 - **Collapsible Right Intelligence Feed & Details:** Opens as a sleek frosted side sheet on desktop or a **3/4-screen bottom sheet** on mobile and tablet.
 - **Centered Telemetry Pill:** Steady **`SUMO LIVE` / `IDLE`** status indicator that stays stable across brief WebSocket reconnects.
 
-![UrbanFlow AI Full Command Centre](docs/screenshots/02-command-centre.jpg)
+![UrbanFlow AI Full Command Centre](docs/screenshots/02-command-centre.png)
 
 ---
 
