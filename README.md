@@ -42,17 +42,18 @@ Traditional urban intersections operate on **fixed-time signals** in isolation. 
 ## 📸 Full Application Tour
 
 ### 1. 🗺️ Real Mumbai Digital Twin — Live Map (`/map`)
-Real OpenStreetMap roads of **Thakur Village, Kandivali East, Mumbai** rendered over watermark-free **OpenFreeMap Dark Vector** tiles. Every live SUMO vehicle (car, bus, truck, motorcycle, ambulance, fire engine) aligns to exact WGS84 coordinates via `pyproj`, flanked by **10 real labeled streets**, **13 live 3-bulb traffic signals**, and the **Live Intelligence Feed** panel.
+Real OpenStreetMap roads of **Thakur Village, Kandivali East, Mumbai** rendered over watermark-free **OpenFreeMap** vector tiles (**Dark** & **Light** modes with matched road styling and crisp lane markings). Every live SUMO vehicle (car, bus, truck, motorcycle, ambulance, fire engine) aligns to exact WGS84 coordinates via `pyproj`, flanked by **10 real labeled streets**, **13 live 3-bulb traffic signals**, and a collapsible **Live Feed** panel.
 
 ![UrbanFlow AI Real Mumbai Live Map](docs/screenshots/01-live-map.jpg)
 
 ---
 
 ### 2. 🎛️ Full Command Centre (`/map` — Controls, Layers & AI Benefit)
-Complete dark-mode traffic operations centre combining:
-- **Left Control Panel:** Scenario selector, `Start` / `Pause` / `Reset` / `Stop SUMO`, **`Fixed-Time` vs `AI Optimized`** toggle, **live measured AI Signal Benefit card** (`Delay: +3.7%`, `Queue: -26.1%`, `Speed: +4.7%`, `Cong.: -5.6%`), speed slider (`0.5x–5.0x`), one-click **`Trigger Accident`** & **`Dispatch Ambulance`** triggers, and **8 independent map layers**.
+Responsive traffic operations centre (with **Dark & Light mode** toggle, obsidian-black cards, emerald/mint accents, **Plus Jakarta Sans + Geist Mono** typography, minimal rounding, and custom dropdowns) combining:
+- **Left Control Panel (Mobile Bottom Sheet):** Custom scenario selector, single-row **`Start`/`Restart` · `Pause` · `Reset` · `Stop`** controls (Stop & Reset immediately clear all vehicles), **`Fixed-Time` vs `AI Optimized`** toggle with inline **`Compare`** action, **live measured AI Signal Benefit card**, speed slider (`0.5x–5.0x`), one-click **`Trigger Accident`** & **`Dispatch Ambulance`** triggers, and **8 toggle-switch map layers** (scrollbar hidden for clean focus).
 - **Hover-to-Trace Routes:** Hover any vehicle on the map to reveal its full glowing route, green **`S` (Start)** pin, red **`F` (Finish)** pin, and speed in **`km/h`**.
-- **Right Intelligence Feed:** Real-time adaptive signal phase switches and explanations.
+- **Collapsible Right Intelligence Feed & Details:** Opens as a sleek frosted side sheet on desktop or a **3/4-screen bottom sheet** on mobile and tablet.
+- **Centered Telemetry Pill:** Steady **`SUMO LIVE` / `IDLE`** status indicator that stays stable across brief WebSocket reconnects.
 
 ![UrbanFlow AI Full Command Centre](docs/screenshots/02-command-centre.jpg)
 
@@ -135,6 +136,7 @@ Benchmark run **`cmp_c1c42db9`** executed sequentially inside **Eclipse SUMO** o
 | 🚑 | **Emergency Green Corridor** | Dispatches live ambulances/fire engines into SUMO with Dijkstra routing, lookahead signal preemption, completion tracking, and automatic normal-signal restoration. |
 | ⚠️ | **Reversible Incidents & Anomalies** | Applies real TraCI lane closures/slowdowns (`ACCIDENT`, `PARTIAL_BLOCKAGE`, `FULL_ROAD_CLOSURE`, `CONSTRUCTION`), restores original permissions on resolution, and detects sustained sensor anomalies. |
 | 🧭 | **Alternative Route Recommender** | NetworkX Dijkstra compares spillover/incident-aware detours against the shortest path, highlighting avoided roads and estimated time saved. |
+| 🌓 | **Dark & Light Mode + Responsive UI** | Persistent `localStorage` theme switching (obsidian dark / crisp light) with matching OpenFreeMap `dark` & `positron` basemaps, theme-aware Recharts, custom `Select` dropdowns, WCAG-tuned contrast, and **3/4-screen mobile/tablet bottom sheets** keeping the map front-and-center. |
 
 ---
 
@@ -203,7 +205,7 @@ flowchart TD
       <img src="https://img.shields.io/badge/Eclipse_SUMO-1.29.0-22C55E?style=flat-square" />
       <img src="https://img.shields.io/badge/TraCI-Live_Control-16A34A?style=flat-square" />
       <img src="https://img.shields.io/badge/sumolib_+_pyproj-WGS84-2563EB?style=flat-square" />
-      <img src="https://img.shields.io/badge/OpenFreeMap-Dark_Vector-64748B?style=flat-square&logo=openstreetmap&logoColor=white" />
+      <img src="https://img.shields.io/badge/OpenFreeMap-Dark_%26_Light_Vector-64748B?style=flat-square&logo=openstreetmap&logoColor=white" />
     </td>
   </tr>
   <tr>
@@ -265,9 +267,9 @@ backend\.venv\Scripts\python.exe ml\train_congestion.py
 urbanflow-ai/
 ├── 🖥️ frontend/
 │   ├── app/                # 8 Next.js App Router pages
-│   ├── components/         # CityMap, LeftControlPanel, RightDetailPanel, BottomBar, TopNav
+│   ├── components/         # CityMap, LeftControlPanel, RightDetailPanel, BottomBar, TopNav, Select
 │   ├── hooks/              # useSimSocket (auto-reconnect + sequence resync)
-│   ├── stores/             # Zustand live simulation state store
+│   ├── stores/             # Zustand simulation & theme (dark/light) stores
 │   ├── lib/                # Typed REST API client
 │   ├── public/data/        # Exported real OSM roads.geojson & intersections.geojson
 │   └── types/              # Shared TypeScript interfaces
